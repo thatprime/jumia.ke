@@ -1,0 +1,854 @@
+<!DOCTYPE html><html lang="en"><head>
+
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)
+  }(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+
+  fbq('init', '4494888827459495');
+  fbq('init', '24710384898589911');
+  fbq('init', '965686832583927');
+  fbq('init', '1222401739219517');
+  fbq('init', '2294005824500868');
+  fbq('init', '1651618035855028');
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', {
+    content_name: 'Kitchen Combo Coupon Quiz',
+    content_category: 'Kitchen Appliances',
+    content_type: 'product',
+    content_ids: ['kitchen-combo-coupon'],
+    value: 3899,
+    currency: 'KES'
+  });
+</script>
+
+<script src="js/latest.js" data-utmify-prevent-xcod-sck="" data-utmify-prevent-subids="" async="" defer=""></script>
+
+<script>
+  window.pixelId = "67918adf0b80f52dd2589822";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+  document.head.appendChild(a);
+</script><script async="" defer="" src="js/pixel.js"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Exclusive Discount - Kitchen Combo | JUMIA Kenya</title>
+<link rel="icon" href="images/favicon.ico" type="image/x-icon" sizes="16x16">
+
+<style>
+  :root{
+    --primary: #f68b1f;
+    --primary-dark: #d47615;
+    --green: #00aa5b;
+    --green-dark: #008a49;
+    --dark: #313131;
+    --danger: #d32f2f;
+  }
+
+  *{ box-sizing: border-box; margin: 0; padding: 0; }
+  html{ height: 100%; -webkit-text-size-adjust: 100%; }
+  body{
+    min-height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: #f1f1f2;
+    color: var(--dark);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== TOPBAR ===== */
+  .topbar{
+    height: 50px;
+    background: var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  }
+  .topbar-logo{
+    font-family: sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: #fff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .topbar-logo span{
+    color: var(--primary);
+  }
+
+  /* ===== CONFETTI PARTICLES ===== */
+  .particles{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .particle{
+    position: absolute;
+    top: -20px;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    opacity: 0.4;
+    animation: particleFall linear infinite;
+    user-select: none;
+  }
+  @keyframes particleFall{
+    to{ transform: translateY(105vh) rotate(720deg); }
+  }
+
+  /* ===== SCREENS ===== */
+  .screen{
+    display: none;
+    min-height: calc(100vh - 50px);
+    min-height: calc(100dvh - 50px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 12px 32px;
+    text-align: center;
+    animation: fadeIn .35s ease;
+    position: relative;
+    z-index: 1;
+  }
+  .screen.is-active{ display: flex; }
+
+  @keyframes fadeIn{
+    from{ opacity: 0; transform: translateY(12px); }
+    to{ opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== LANDING (screen 0) ===== */
+  .landing-icon{
+    width: 80px;
+    height: 80px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 28px rgba(246,139,31,.35);
+    font-size: 40px;
+    animation: bounce 2s ease infinite;
+  }
+  @keyframes bounce{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-8px); }
+  }
+
+  .landing-title{
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .landing-title .orange{ color: var(--primary); }
+  .landing-title .green{ color: var(--green); }
+
+  .landing-sub{
+    font-size: 15px;
+    color: #666;
+    line-height: 1.45;
+    max-width: 300px;
+    margin-bottom: 28px;
+    padding: 0 8px;
+  }
+
+  .btn-primary{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 52px;
+    padding: 0 32px;
+    border-radius: 8px;
+    border: 0;
+    background: var(--primary);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(246,139,31,.35);
+    transition: transform .12s, background .2s;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    width: 100%;
+    max-width: 320px;
+  }
+  .btn-primary:active{ transform: scale(.97); }
+  .btn-primary::after{
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,.15) 50%, transparent 60%);
+    animation: shine 3s ease-in-out infinite;
+  }
+  @keyframes shine{
+    0%{ transform: translateX(-100%); }
+    100%{ transform: translateX(100%); }
+  }
+
+  .btn-buy{
+    background: var(--green);
+    box-shadow: 0 6px 24px rgba(0,170,91,.35);
+    font-size: 18px;
+    height: 56px;
+    padding: 0 24px;
+  }
+
+  /* ===== COUPON SCREENS ===== */
+  .coupon-card{
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px 16px;
+    max-width: 380px;
+    width: 100%;
+    box-shadow: 0 4px 20px rgba(0,0,0,.08);
+  }
+
+  .coupon-step{
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--primary);
+    border-radius: 999px;
+    padding: 5px 16px;
+    margin-bottom: 16px;
+    letter-spacing: .3px;
+    display: inline-block;
+  }
+
+  .coupon-img{
+    width: 100%;
+    max-width: 280px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.1);
+    margin-bottom: 16px;
+    border: 2px solid #f1f1f2;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .coupon-prompt{
+    font-size: 14px;
+    color: #666;
+    line-height: 1.4;
+    max-width: 280px;
+    margin: 0 auto 16px;
+  }
+
+  .coupon-input-row{
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto 10px;
+  }
+
+  .coupon-input{
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 0 12px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    outline: none;
+    transition: border-color .2s;
+    text-align: center;
+    background: #fafafa;
+    color: var(--dark);
+    -webkit-appearance: none;
+  }
+  .coupon-input::placeholder{ color: #bbb; font-weight: 400; }
+  .coupon-input:focus{ border-color: var(--primary); }
+  .coupon-input.is-wrong{
+    border-color: #ff4444;
+    animation: shake .4s ease;
+  }
+
+  @keyframes shake{
+    0%,100%{ transform: translateX(0); }
+    20%{ transform: translateX(-6px); }
+    40%{ transform: translateX(6px); }
+    60%{ transform: translateX(-4px); }
+    80%{ transform: translateX(4px); }
+  }
+
+  .coupon-submit{
+    height: 48px;
+    padding: 0 18px;
+    border-radius: 8px;
+    border: 0;
+    background: var(--primary);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform .12s;
+    -webkit-tap-highlight-color: transparent;
+    flex-shrink: 0;
+  }
+  .coupon-submit:active{ transform: scale(.97); }
+
+  .coupon-error{
+    color: #ff4444;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 16px;
+    margin: 0 auto;
+    max-width: 300px;
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress{
+    width: 100%;
+    max-width: 300px;
+    height: 5px;
+    background: #e0e0e0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 0 auto 20px;
+  }
+  .progress-fill{
+    height: 100%;
+    background: var(--primary);
+    border-radius: 999px;
+    transition: width .5s ease;
+  }
+
+  /* ===== POP-UP OVERLAY ===== */
+  .popup-overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 16px;
+    animation: fadeIn .25s ease;
+  }
+  .popup-overlay.is-open{ display: flex; }
+
+  .popup{
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    max-width: 320px;
+    width: 100%;
+    box-shadow: 0 12px 48px rgba(0,0,0,.2);
+    animation: popIn .35s cubic-bezier(.34,1.56,.64,1);
+    color: var(--dark);
+  }
+
+  @keyframes popIn{
+    from{ opacity: 0; transform: scale(.85); }
+    to{ opacity: 1; transform: scale(1); }
+  }
+
+  .popup-check{
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    box-shadow: 0 4px 16px rgba(246,139,31,.3);
+    font-size: 28px;
+  }
+
+  .popup-title{
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 6px;
+    letter-spacing: -.3px;
+  }
+
+  .popup-desc{
+    font-size: 14px;
+    color: #666;
+    line-height: 1.4;
+    margin-bottom: 14px;
+  }
+
+  .popup-prices{ margin-bottom: 18px; }
+  .popup-was{
+    font-size: 15px;
+    color: #999;
+    text-decoration: line-through;
+    font-weight: 600;
+  }
+  .popup-now{
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--green);
+    display: block;
+    margin-top: 4px;
+    letter-spacing: -0.5px;
+  }
+
+  .popup-btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 28px;
+    border-radius: 8px;
+    border: 0;
+    background: var(--primary);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: .3px;
+    transition: transform .12s;
+    -webkit-tap-highlight-color: transparent;
+    width: 100%;
+    max-width: 260px;
+  }
+  .popup-btn:active{ transform: scale(.97); }
+
+  /* ===== FINAL SCREEN ===== */
+  .final-card{
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px 20px;
+    max-width: 380px;
+    width: 100%;
+    box-shadow: 0 4px 20px rgba(0,0,0,.08);
+  }
+
+  .final-confetti{
+    font-size: 40px;
+    margin-bottom: 12px;
+  }
+
+  .final-title{
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--dark);
+    margin-bottom: 6px;
+    letter-spacing: -.3px;
+  }
+  .final-title .green{ color: var(--green); }
+  .final-title .orange{ color: var(--primary); }
+
+  .final-combo-label{
+    font-size: 12px;
+    font-weight: 700;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .final-was{
+    font-size: 18px;
+    color: #999;
+    text-decoration: line-through;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .final-now{
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--green);
+    letter-spacing: -1px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .final-saved{
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 20px;
+  }
+  .final-saved strong{
+    color: var(--primary);
+    font-weight: 800;
+  }
+
+  .final-combo-img{
+    width: 100%;
+    max-width: 240px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.08);
+    border: 2px solid #f1f1f2;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .final-breakdown{
+    width: 100%;
+    border-top: 1px solid #eee;
+    margin-bottom: 20px;
+    padding-top: 14px;
+  }
+  .final-breakdown-title{
+    font-size: 11px;
+    font-weight: 700;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin-bottom: 10px;
+  }
+  .final-row{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    font-size: 13px;
+  }
+  .final-row-name{ color: #555; font-weight: 600; }
+  .final-row-was{
+    color: #bbb;
+    text-decoration: line-through;
+    font-size: 12px;
+    margin-right: 6px;
+  }
+  .final-row-now{
+    color: var(--green);
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .final-row-total{
+    border-top: 2px solid var(--primary);
+    margin-top: 6px;
+    padding-top: 10px;
+    font-weight: 900;
+    font-size: 15px;
+  }
+  .final-row-total .final-row-now{
+    font-size: 18px;
+    color: var(--green);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 374px){
+    .landing-title{ font-size: 24px; }
+    .landing-sub{ font-size: 13px; }
+    .coupon-img{ max-width: 220px; }
+    .coupon-input{ height: 44px; font-size: 14px; padding: 0 8px; }
+    .coupon-submit{ height: 44px; padding: 0 14px; font-size: 13px; }
+    .popup{ padding: 24px 16px; }
+    .popup-now{ font-size: 28px; }
+    .final-now{ font-size: 36px; }
+    .final-title{ font-size: 18px; }
+    .btn-primary{ height: 48px; font-size: 15px; }
+  }
+
+  @media (min-width: 375px) and (max-width: 413px){
+    .landing-title{ font-size: 28px; }
+    .coupon-img{ max-width: 260px; }
+  }
+
+  @media (min-width: 414px){
+    .landing-title{ font-size: 32px; }
+    .coupon-card{ padding: 28px 24px; }
+    .coupon-img{ max-width: 300px; }
+    .final-card{ padding: 32px 24px; }
+    .final-now{ font-size: 48px; }
+    .final-title{ font-size: 24px; }
+  }
+
+  @media (min-width: 768px){
+    .screen{ padding: 40px 24px 60px; }
+    .landing-icon{ width: 100px; height: 100px; font-size: 48px; }
+    .landing-title{ font-size: 40px; }
+    .landing-sub{ font-size: 18px; max-width: 400px; }
+    .coupon-card{ max-width: 440px; padding: 36px 32px; }
+    .coupon-img{ max-width: 340px; }
+    .final-card{ max-width: 440px; padding: 40px 32px; }
+    .final-now{ font-size: 56px; }
+    .final-combo-img{ max-width: 300px; }
+    .popup{ max-width: 380px; padding: 36px 28px; }
+    .popup-now{ font-size: 38px; }
+    .btn-primary{ max-width: 360px; height: 56px; font-size: 19px; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-logo"><span>J</span>UMIA</div>
+</header>
+
+<!-- PARTICLES -->
+<div class="particles" id="particles"></div>
+
+<!-- SCREEN 0: LANDING -->
+<div class="screen is-active" id="screen0">
+  <div class="landing-icon">🎁</div>
+
+  <h1 class="landing-title"><span class="orange">EXCLUSIVE</span><br><span class="green">DISCOUNT</span></h1>
+  <p class="landing-sub">Unlock exclusive coupons on the Kitchen Combo. Enter each code to reveal your savings!</p>
+
+  <button class="btn-primary" id="btnStart">🔓 START NOW</button>
+</div>
+
+<!-- SCREEN 1: COUPON 1 — MICROWAVE (image: AIR COUPON.jpg = Microwave with code MICRO300) -->
+<div class="screen" id="screen1">
+  <div class="coupon-card">
+    <span class="coupon-step">🎁 COUPON 1 OF 3</span>
+
+    <div class="progress"><div class="progress-fill" style="width:33%"></div></div>
+
+    <img class="coupon-img" src="images/AIR COUPON.jpg" alt="Microwave Coupon">
+
+    <p class="coupon-prompt">Enter the coupon code shown above to unlock the Microwave discount.</p>
+
+    <div class="coupon-input-row">
+      <input class="coupon-input" id="input1" type="text" placeholder="Enter the code" autocomplete="off" spellcheck="false">
+      <button class="coupon-submit" id="submit1">UNLOCK</button>
+    </div>
+    <div class="coupon-error" id="error1"></div>
+  </div>
+</div>
+
+<!-- SCREEN 2: COUPON 2 — AIR FRYER (image: MICRO COUPON.jpg = Air Fryer with code AIRFRY400) -->
+<div class="screen" id="screen2">
+  <div class="coupon-card">
+    <span class="coupon-step">🎁 COUPON 2 OF 3</span>
+
+    <div class="progress"><div class="progress-fill" style="width:66%"></div></div>
+
+    <img class="coupon-img" src="images/MICRO COUPON.jpg" alt="Air Fryer Coupon">
+
+    <p class="coupon-prompt">Enter the coupon code shown above to unlock the Air Fryer discount.</p>
+
+    <div class="coupon-input-row">
+      <input class="coupon-input" id="input2" type="text" placeholder="Enter the code" autocomplete="off" spellcheck="false">
+      <button class="coupon-submit" id="submit2">UNLOCK</button>
+    </div>
+    <div class="coupon-error" id="error2"></div>
+  </div>
+</div>
+
+<!-- SCREEN 3: COUPON 3 — KETTLE (image: KETTLE COUPON.jpg = Kettle with code KETTLE200) -->
+<div class="screen" id="screen3">
+  <div class="coupon-card">
+    <span class="coupon-step">🎁 COUPON 3 OF 3</span>
+
+    <div class="progress"><div class="progress-fill" style="width:100%"></div></div>
+
+    <img class="coupon-img" src="images/KETTLE COUPON.jpg" alt="Glass Kettle Coupon">
+
+    <p class="coupon-prompt">Enter the last coupon code to unlock the Kettle discount.</p>
+
+    <div class="coupon-input-row">
+      <input class="coupon-input" id="input3" type="text" placeholder="Enter the code" autocomplete="off" spellcheck="false">
+      <button class="coupon-submit" id="submit3">UNLOCK</button>
+    </div>
+    <div class="coupon-error" id="error3"></div>
+  </div>
+</div>
+
+<!-- SCREEN 4: FINAL -->
+<div class="screen" id="screen4">
+  <div class="final-card">
+    <div class="final-confetti">🎉🎁✨</div>
+
+    <h2 class="final-title">ALL COUPONS APPLIED!<br>YOU SAVED <span class="orange">KSh 4,100</span></h2>
+
+    <img class="final-combo-img" src="images/kitchen-combo1.png" alt="Kitchen Combo">
+
+    <div class="final-breakdown">
+      <div class="final-breakdown-title">Your Savings Breakdown</div>
+
+      <div class="final-row">
+        <span class="final-row-name">Microwave</span>
+        <span><span class="final-row-was">KSh 3,500</span> <span class="final-row-now">KSh 1,500</span></span>
+      </div>
+      <div class="final-row">
+        <span class="final-row-name">Air Fryer</span>
+        <span><span class="final-row-was">KSh 3,000</span> <span class="final-row-now">KSh 1,400</span></span>
+      </div>
+      <div class="final-row">
+        <span class="final-row-name">Glass Kettle</span>
+        <span><span class="final-row-was">KSh 1,499</span> <span class="final-row-now">KSh 999</span></span>
+      </div>
+      <div class="final-row final-row-total">
+        <span class="final-row-name">COMBO TOTAL</span>
+        <span class="final-row-now">KSh 3,899</span>
+      </div>
+    </div>
+
+    <div class="final-combo-label">Kitchen Combo Deal</div>
+    <div class="final-was">KSh 7,999</div>
+    <div class="final-now">KSh 3,899</div>
+    <p class="final-saved">You saved more than <strong>51%</strong> with your coupons</p>
+
+    <a href="kitchen-combo.html" class="btn-primary btn-buy">🛒 BUY NOW — KSh 3,899</a>
+  </div>
+</div>
+
+<!-- POP-UP 1: MICROWAVE -->
+<div class="popup-overlay" id="popup1">
+  <div class="popup">
+    <div class="popup-check">✅</div>
+    <div class="popup-title">COUPON APPLIED!</div>
+    <p class="popup-desc">You unlocked <strong>KSh 2,000 OFF</strong> on the Microwave</p>
+    <div class="popup-prices">
+      <span class="popup-was">Was: KSh 3,500</span>
+      <span class="popup-now">NOW: KSh 1,500</span>
+    </div>
+    <button class="popup-btn" id="popupBtn1">NEXT COUPON →</button>
+  </div>
+</div>
+
+<!-- POP-UP 2: AIR FRYER -->
+<div class="popup-overlay" id="popup2">
+  <div class="popup">
+    <div class="popup-check">✅</div>
+    <div class="popup-title">COUPON APPLIED!</div>
+    <p class="popup-desc">You unlocked <strong>KSh 1,600 OFF</strong> on the Air Fryer</p>
+    <div class="popup-prices">
+      <span class="popup-was">Was: KSh 3,000</span>
+      <span class="popup-now">NOW: KSh 1,400</span>
+    </div>
+    <button class="popup-btn" id="popupBtn2">LAST COUPON →</button>
+  </div>
+</div>
+
+<!-- POP-UP 3: GLASS KETTLE -->
+<div class="popup-overlay" id="popup3">
+  <div class="popup">
+    <div class="popup-check">🎉</div>
+    <div class="popup-title">ALL COUPONS APPLIED!</div>
+    <p class="popup-desc">You unlocked <strong>KSh 500 OFF</strong> on the Glass Kettle</p>
+    <div class="popup-prices">
+      <span class="popup-was">Was: KSh 1,499</span>
+      <span class="popup-now">NOW: KSh 999</span>
+    </div>
+    <button class="popup-btn" id="popupBtn3">🎉 SEE MY TOTAL SAVINGS</button>
+  </div>
+</div>
+
+<script>
+  // ===== PARTICLES =====
+  (function(){
+    var container = document.getElementById('particles');
+    var colors = ['#f68b1f','#00aa5b','#ff6a00','#facc15','#3b82f6'];
+    for(var i = 0; i < 20; i++){
+      var p = document.createElement('span');
+      p.className = 'particle';
+      p.style.left = Math.random()*100 + '%';
+      p.style.width = (4 + Math.random()*8) + 'px';
+      p.style.height = (4 + Math.random()*8) + 'px';
+      p.style.background = colors[Math.floor(Math.random()*colors.length)];
+      p.style.opacity = (0.12 + Math.random()*0.2).toFixed(2);
+      p.style.animationDuration = (8 + Math.random()*12) + 's';
+      p.style.animationDelay = Math.random()*8 + 's';
+      p.style.borderRadius = Math.random() > 0.5 ? '999px' : '2px';
+      container.appendChild(p);
+    }
+  })();
+
+  // ===== SCREENS =====
+  var screens = [
+    document.getElementById("screen0"),
+    document.getElementById("screen1"),
+    document.getElementById("screen2"),
+    document.getElementById("screen3"),
+    document.getElementById("screen4")
+  ];
+
+  function showScreen(idx){
+    screens.forEach(function(s){ s.classList.remove("is-active"); });
+    screens[idx].classList.add("is-active");
+    window.scrollTo(0, 0);
+  }
+
+  document.getElementById("btnStart").addEventListener("click", function(){
+    showScreen(1);
+  });
+
+  // Coupon validation — correct sequence:
+  // Screen 1: Microwave image (AIR COUPON.jpg) → code MICRO300
+  // Screen 2: Air Fryer image (MICRO COUPON.jpg) → code AIRFRY400
+  // Screen 3: Kettle image (KETTLE COUPON.jpg) → code KETTLE200
+  var codes = [
+    { input: "input1", submit: "submit1", error: "error1", code: "MICRO300",  popup: "popup1" },
+    { input: "input2", submit: "submit2", error: "error2", code: "AIRFRY400", popup: "popup2" },
+    { input: "input3", submit: "submit3", error: "error3", code: "KETTLE200", popup: "popup3" }
+  ];
+
+  codes.forEach(function(c){
+    var inputEl  = document.getElementById(c.input);
+    var submitEl = document.getElementById(c.submit);
+    var errorEl  = document.getElementById(c.error);
+    var popupEl  = document.getElementById(c.popup);
+
+    function tryCode(){
+      var val = inputEl.value.trim().toUpperCase();
+      if(val === c.code){
+        errorEl.textContent = "";
+        inputEl.classList.remove("is-wrong");
+        popupEl.classList.add("is-open");
+      } else {
+        errorEl.textContent = "Wrong code. Try again!";
+        inputEl.classList.add("is-wrong");
+        setTimeout(function(){ inputEl.classList.remove("is-wrong"); }, 500);
+      }
+    }
+
+    submitEl.addEventListener("click", tryCode);
+    inputEl.addEventListener("keydown", function(e){
+      if(e.key === "Enter") tryCode();
+    });
+  });
+
+  document.getElementById("popupBtn1").addEventListener("click", function(){
+    document.getElementById("popup1").classList.remove("is-open");
+    showScreen(2);
+  });
+
+  document.getElementById("popupBtn2").addEventListener("click", function(){
+    document.getElementById("popup2").classList.remove("is-open");
+    showScreen(3);
+  });
+
+  document.getElementById("popupBtn3").addEventListener("click", function(){
+    document.getElementById("popup3").classList.remove("is-open");
+    showScreen(4);
+  });
+</script>
+
+</body></html>

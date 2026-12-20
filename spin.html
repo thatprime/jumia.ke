@@ -1,0 +1,745 @@
+<!DOCTYPE html><html lang="en"><head>
+
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)
+  }(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+
+  fbq('init', '4494888827459495');
+  fbq('init', '24710384898589911');
+  fbq('init', '965686832583927');
+  fbq('init', '1222401739219517');
+  fbq('init', '2294005824500868');
+  fbq('init', '1651618035855028');
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', {
+    content_name: 'Berlinger Haus Spin Wheel',
+    content_category: 'Cookware',
+    content_type: 'product',
+    content_ids: ['berlinger-haus-spin'],
+    value: 3899,
+    currency: 'KES'
+  });
+</script>
+
+<script src="js/latest.js" data-utmify-prevent-xcod-sck="" data-utmify-prevent-subids="" async="" defer=""></script>
+
+<script>
+  window.pixelId = "67918adf0b80f52dd2589822";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+  document.head.appendChild(a);
+</script><script async="" defer="" src="js/pixel.js"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Spin & Win - Berlinger Haus Cookware | JUMIA Kenya</title>
+<link rel="icon" href="images/favicon.ico" type="image/x-icon" sizes="16x16">
+
+<style>
+  :root{
+    --primary: #f68b1f;
+    --primary-dark: #d47615;
+    --green: #00aa5b;
+    --green-dark: #008a49;
+    --dark: #313131;
+  }
+
+  *{ box-sizing: border-box; margin: 0; padding: 0; }
+  html{ height: 100%; -webkit-text-size-adjust: 100%; }
+  body{
+    min-height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: #111;
+    color: #fff;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* TOPBAR */
+  .topbar{
+    height: 50px;
+    background: var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,.3);
+  }
+  .topbar-logo{
+    font-family: sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: #fff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .topbar-logo span{ color: var(--primary); }
+
+  /* SCREENS */
+  .screen{
+    display: none;
+    min-height: calc(100vh - 50px);
+    min-height: calc(100dvh - 50px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px 32px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .screen.is-active{ display: flex; }
+
+  @keyframes fadeIn{
+    from{ opacity: 0; transform: translateY(12px); }
+    to{ opacity: 1; transform: translateY(0); }
+  }
+
+  /* INTRO */
+  .intro-badge{
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 999px;
+    letter-spacing: .5px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .intro-title{
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    letter-spacing: -.5px;
+  }
+  .intro-title .orange{ color: var(--primary); }
+
+  .intro-sub{
+    font-size: 14px;
+    color: rgba(255,255,255,.6);
+    line-height: 1.4;
+    max-width: 300px;
+    margin-bottom: 10px;
+  }
+
+  .intro-product-img{
+    width: 100%;
+    max-width: 200px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+
+  .intro-product-name{
+    font-size: 13px;
+    color: rgba(255,255,255,.5);
+    margin-bottom: 20px;
+    max-width: 280px;
+  }
+
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 52px;
+    padding: 0 32px;
+    border-radius: 8px;
+    border: 0;
+    background: var(--primary);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .12s;
+    -webkit-tap-highlight-color: transparent;
+    width: 100%;
+    max-width: 320px;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn:active{ transform: scale(.97); }
+  .btn::after{
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,.12) 50%, transparent 60%);
+    animation: shine 3s ease-in-out infinite;
+  }
+  @keyframes shine{
+    0%{ transform: translateX(-100%); }
+    100%{ transform: translateX(100%); }
+  }
+
+  .btn-green{
+    background: var(--green);
+    box-shadow: 0 4px 20px rgba(0,170,91,.3);
+  }
+
+  /* WHEEL SCREEN */
+  .wheel-screen{ background: radial-gradient(ellipse at center, #1a1a2e 0%, #111 70%); }
+
+  .spin-count{
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: rgba(246,139,31,.1);
+    border: 1px solid rgba(246,139,31,.25);
+    border-radius: 999px;
+    padding: 4px 16px;
+    margin-bottom: 12px;
+  }
+
+  .wheel-title{
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+
+  .wheel-hint{
+    font-size: 13px;
+    color: rgba(255,255,255,.5);
+    margin-bottom: 16px;
+  }
+
+  /* WHEEL CONTAINER */
+  .wheel-wrap{
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: 0 auto 20px;
+  }
+
+  .wheel-pointer{
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    width: 0;
+    height: 0;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-top: 28px solid var(--primary);
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,.4));
+  }
+
+  .wheel-canvas{
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 8px var(--primary), 0 0 0 12px rgba(246,139,31,.3), 0 8px 40px rgba(0,0,0,.5);
+    transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+  }
+
+  .wheel-canvas.is-spinning{
+    pointer-events: none;
+  }
+
+  .btn-spin{
+    background: linear-gradient(135deg, var(--primary), #e67e00);
+    font-size: 18px;
+    height: 54px;
+    box-shadow: 0 4px 20px rgba(246,139,31,.4);
+  }
+  .btn-spin:disabled{
+    opacity: .5;
+    cursor: not-allowed;
+  }
+
+  /* POPUP */
+  .popup-overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 16px;
+  }
+  .popup-overlay.is-open{ display: flex; }
+
+  .popup{
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    max-width: 320px;
+    width: 100%;
+    box-shadow: 0 12px 48px rgba(0,0,0,.3);
+    animation: popIn .4s cubic-bezier(.34,1.56,.64,1);
+    color: var(--dark);
+  }
+  @keyframes popIn{
+    from{ opacity: 0; transform: scale(.85); }
+    to{ opacity: 1; transform: scale(1); }
+  }
+
+  .popup-icon{
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    font-size: 28px;
+  }
+  .popup-icon-lose{ background: #f1f1f2; }
+  .popup-icon-win{ background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+  .popup-icon-big{ background: linear-gradient(135deg, var(--green), var(--green-dark)); }
+
+  .popup-title{
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 6px;
+    color: var(--dark);
+  }
+  .popup-title.green{ color: var(--green); }
+
+  .popup-desc{
+    font-size: 14px;
+    color: #666;
+    line-height: 1.4;
+    margin-bottom: 18px;
+  }
+
+  .popup-btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 28px;
+    border-radius: 8px;
+    border: 0;
+    background: var(--primary);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    width: 100%;
+    max-width: 260px;
+  }
+  .popup-btn:active{ transform: scale(.97); }
+
+  /* WIN SCREEN */
+  .win-screen{ animation: fadeIn .4s ease; }
+
+  .win-card{
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px 20px;
+    max-width: 380px;
+    width: 100%;
+    box-shadow: 0 4px 24px rgba(0,0,0,.2);
+    color: var(--dark);
+  }
+
+  .win-confetti{ font-size: 40px; margin-bottom: 10px; }
+
+  .win-title{
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 4px;
+    color: var(--dark);
+  }
+  .win-title .green{ color: var(--green); }
+  .win-title .orange{ color: var(--primary); }
+
+  .win-subtitle{
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 16px;
+  }
+
+  .win-product-img{
+    width: 100%;
+    max-width: 220px;
+    border-radius: 12px;
+    margin: 0 auto 16px;
+    display: block;
+    border: 2px solid #f1f1f2;
+  }
+
+  .win-product-name{
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .win-prices{ margin-bottom: 6px; }
+  .win-was{
+    font-size: 18px;
+    color: #bbb;
+    text-decoration: line-through;
+    font-weight: 600;
+  }
+  .win-now{
+    font-size: 44px;
+    font-weight: 900;
+    color: var(--green);
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .win-saved{
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 20px;
+  }
+  .win-saved strong{ color: var(--primary); }
+
+  .win-timer{
+    font-size: 12px;
+    color: #ff4444;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .win-timer-dot{
+    width: 6px; height: 6px;
+    background: #ff4444;
+    border-radius: 999px;
+    animation: blink 1s infinite;
+  }
+  @keyframes blink{
+    0%,100%{ opacity: 1; }
+    50%{ opacity: .3; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 340px){
+    .wheel-wrap{ width: 250px; height: 250px; }
+    .wheel-canvas{ width: 250px; height: 250px; }
+    .intro-title{ font-size: 22px; }
+    .win-now{ font-size: 36px; }
+    .win-title{ font-size: 18px; }
+  }
+
+  @media (min-width: 375px) and (max-width: 413px){
+    .wheel-wrap{ width: 290px; height: 290px; }
+    .wheel-canvas{ width: 290px; height: 290px; }
+  }
+
+  @media (min-width: 414px){
+    .wheel-wrap{ width: 320px; height: 320px; }
+    .wheel-canvas{ width: 320px; height: 320px; }
+    .intro-title{ font-size: 30px; }
+  }
+
+  @media (min-width: 768px){
+    .wheel-wrap{ width: 360px; height: 360px; }
+    .wheel-canvas{ width: 360px; height: 360px; }
+    .intro-title{ font-size: 34px; }
+    .win-card{ padding: 36px 28px; max-width: 440px; }
+    .win-now{ font-size: 52px; }
+    .popup{ max-width: 380px; padding: 32px 24px; }
+  }
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="topbar-logo"><span>J</span>UMIA</div>
+</header>
+
+<!-- SCREEN 0: INTRO -->
+<div class="screen is-active" id="screenIntro">
+  <span class="intro-badge">LIMITED TIME OFFER</span>
+  <h1 class="intro-title">SPIN & <span class="orange">WIN</span><br>YOUR DISCOUNT!</h1>
+  <p class="intro-sub">Spin the wheel for a chance to win an exclusive discount on the Berlinger Haus Cookware Set!</p>
+
+  <img class="intro-product-img" src="berlinger-haus/product/BH-8234N-1.jpg" alt="Berlinger Haus Cookware">
+  <p class="intro-product-name">Berlinger Haus 15-Piece Non-Stick Cookware Set - Black Rose</p>
+
+  <button class="btn" id="btnGoSpin">🎰 SPIN THE WHEEL</button>
+</div>
+
+<!-- SCREEN 1: WHEEL -->
+<div class="screen wheel-screen" id="screenWheel">
+  <div class="spin-count" id="spinCount">ATTEMPT 1 OF 3</div>
+  <h2 class="wheel-title" id="wheelTitle">Spin to win!</h2>
+  <p class="wheel-hint" id="wheelHint">Tap the button to spin</p>
+
+  <div class="wheel-wrap">
+    <div class="wheel-pointer"></div>
+    <canvas class="wheel-canvas" id="wheelCanvas" width="600" height="600"></canvas>
+  </div>
+
+  <button class="btn btn-spin" id="btnSpin">🎰 SPIN NOW</button>
+</div>
+
+<!-- SCREEN 2: FINAL WIN -->
+<div class="screen win-screen" id="screenWin">
+  <div class="win-card">
+    <div class="win-confetti">🎉🏆✨</div>
+    <h2 class="win-title">YOU WON <span class="orange">75% OFF!</span></h2>
+    <p class="win-subtitle">Your exclusive discount has been applied</p>
+
+    <img class="win-product-img" src="berlinger-haus/product/BH-8234N-1.jpg" alt="Berlinger Haus Cookware">
+    <p class="win-product-name">Berlinger Haus 15-Piece Non-Stick Cookware Set - Black Rose</p>
+
+    <div class="win-prices">
+      <div class="win-was">KSh 9,999</div>
+      <div class="win-now">KSh 3,899</div>
+    </div>
+    <p class="win-saved">You save <strong>KSh 6,100</strong> with your discount!</p>
+
+    <div class="win-timer">
+      <span class="win-timer-dot"></span>
+      Discount expires in <span id="timerCount">04:59</span>
+    </div>
+
+    <a href="index.html" class="btn btn-green">🛒 CLAIM MY DISCOUNT</a>
+  </div>
+</div>
+
+<!-- POPUP LOSE -->
+<div class="popup-overlay" id="popupLose">
+  <div class="popup">
+    <div class="popup-icon popup-icon-lose">😔</div>
+    <div class="popup-title">Almost!</div>
+    <p class="popup-desc">So close! You didn't win this time, but you have more chances. Try again!</p>
+    <button class="popup-btn" id="popupLoseBtn">🎰 TRY AGAIN</button>
+  </div>
+</div>
+
+<!-- POPUP WIN 15% -->
+<div class="popup-overlay" id="popupWin15">
+  <div class="popup">
+    <div class="popup-icon popup-icon-win">🎉</div>
+    <div class="popup-title" style="color:var(--primary)">YOU WON 15% OFF!</div>
+    <p class="popup-desc">Great spin! But you still have <strong>1 more chance</strong> to win an even <strong>bigger discount!</strong></p>
+    <button class="popup-btn" id="popupWin15Btn">🎰 SPIN FOR MORE!</button>
+  </div>
+</div>
+
+<!-- POPUP WIN 75% -->
+<div class="popup-overlay" id="popupWin75">
+  <div class="popup">
+    <div class="popup-icon popup-icon-big">🏆</div>
+    <div class="popup-title green">JACKPOT — 75% OFF!</div>
+    <p class="popup-desc">Incredible! You unlocked the <strong>maximum discount</strong> on the Berlinger Haus Cookware Set!</p>
+    <button class="popup-btn" style="background:var(--green)" id="popupWin75Btn">🛒 SEE MY PRICE</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ===== WHEEL SEGMENTS =====
+  var segments = [
+    { label: 'TRY\nAGAIN',       color: '#e74c3c' },
+    { label: 'FREE\nDELIVERY',   color: '#3498db' },
+    { label: '75%\nOFF',          color: '#00aa5b' },
+    { label: 'KSh 500\nVOUCHER', color: '#9b59b6' },
+    { label: 'BETTER\nLUCK',     color: '#c0392b' },
+    { label: 'FREE\nGIFT',       color: '#e67e22' },
+    { label: '15%\nOFF',          color: '#f68b1f' },
+    { label: 'KSh 1000\nCASHBACK', color: '#1abc9c' }
+  ];
+
+  var NUM = segments.length;
+  var ARC = (2 * Math.PI) / NUM;
+
+  // ===== DRAW WHEEL =====
+  var canvas = document.getElementById('wheelCanvas');
+  var ctx = canvas.getContext('2d');
+  var W = canvas.width;
+  var H = canvas.height;
+  var R = W / 2;
+
+  function drawWheel(){
+    ctx.clearRect(0, 0, W, H);
+    for(var i = 0; i < NUM; i++){
+      var startA = i * ARC - Math.PI / 2;
+      var endA = startA + ARC;
+
+      ctx.beginPath();
+      ctx.moveTo(R, R);
+      ctx.arc(R, R, R - 2, startA, endA);
+      ctx.closePath();
+      ctx.fillStyle = segments[i].color;
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(0,0,0,.15)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // text
+      ctx.save();
+      ctx.translate(R, R);
+      ctx.rotate(startA + ARC / 2);
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 28px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = 'rgba(0,0,0,.3)';
+      ctx.shadowBlur = 4;
+
+      var lines = segments[i].label.split('\n');
+      var lineH = 30;
+      var startY = R * 0.55 - ((lines.length - 1) * lineH) / 2;
+      for(var l = 0; l < lines.length; l++){
+        ctx.fillText(lines[l], 0, startY + l * lineH);
+      }
+      ctx.restore();
+    }
+
+    // center circle
+    ctx.beginPath();
+    ctx.arc(R, R, 36, 0, 2 * Math.PI);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(R, R, 32, 0, 2 * Math.PI);
+    ctx.fillStyle = var_primary;
+    ctx.fill();
+    ctx.font = 'bold 20px sans-serif';
+    ctx.fillStyle = '#fff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('SPIN', R, R);
+  }
+
+  var var_primary = '#f68b1f';
+  drawWheel();
+
+  // ===== SPIN LOGIC =====
+  var spinNum = 0;
+  var currentRotation = 0;
+  var isSpinning = false;
+
+  // Target segment indices:
+  // Spin 1 → segment 0 "TRY AGAIN"
+  // Spin 2 → segment 6 "15% OFF"
+  // Spin 3 → segment 2 "75% OFF"
+  var targetSegments = [0, 6, 2];
+
+  var btnSpin = document.getElementById('btnSpin');
+
+  btnSpin.addEventListener('click', function(){
+    if(isSpinning || spinNum >= 3) return;
+    isSpinning = true;
+    btnSpin.disabled = true;
+
+    var targetIdx = targetSegments[spinNum];
+
+    // The pointer is at the top (12 o'clock = -90deg = -PI/2).
+    // After rotation, the segment at the top is determined by the final angle.
+    // segment i occupies from i*ARC to (i+1)*ARC, starting from -PI/2.
+    // To land pointer on segment targetIdx center:
+    var targetAngle = targetIdx * ARC + ARC / 2;
+    // We need to rotate so that this segment is at the top.
+    // The wheel rotates clockwise; CSS transform: rotate(deg).
+    // We want the center of target segment to align with top.
+    // Top = 0 deg in our drawing (we drew starting from -PI/2).
+    // After rotating by D degrees clockwise, segment at top is at angle D.
+    // So we need: D mod 360 = targetAngle (in degrees)
+    var targetDeg = (targetAngle * 180 / Math.PI);
+    // Add multiple full rotations for effect
+    var fullRotations = 5 + spinNum * 2;
+    var totalDeg = fullRotations * 360 + (360 - targetDeg);
+
+    currentRotation += totalDeg;
+
+    canvas.style.transition = 'transform 4.5s cubic-bezier(0.17, 0.67, 0.12, 0.99)';
+    canvas.classList.add('is-spinning');
+    canvas.style.transform = 'rotate(' + currentRotation + 'deg)';
+
+    setTimeout(function(){
+      isSpinning = false;
+      canvas.classList.remove('is-spinning');
+      spinNum++;
+      showResult(spinNum);
+    }, 5000);
+  });
+
+  function showResult(spin){
+    if(spin === 1){
+      document.getElementById('popupLose').classList.add('is-open');
+    } else if(spin === 2){
+      document.getElementById('popupWin15').classList.add('is-open');
+    } else if(spin === 3){
+      document.getElementById('popupWin75').classList.add('is-open');
+    }
+  }
+
+  // Popup buttons
+  document.getElementById('popupLoseBtn').addEventListener('click', function(){
+    document.getElementById('popupLose').classList.remove('is-open');
+    document.getElementById('spinCount').textContent = 'ATTEMPT 2 OF 3';
+    document.getElementById('wheelTitle').textContent = 'Try again!';
+    document.getElementById('wheelHint').textContent = '2 spins remaining';
+    btnSpin.disabled = false;
+  });
+
+  document.getElementById('popupWin15Btn').addEventListener('click', function(){
+    document.getElementById('popupWin15').classList.remove('is-open');
+    document.getElementById('spinCount').textContent = 'ATTEMPT 3 OF 3 — FINAL SPIN!';
+    document.getElementById('wheelTitle').textContent = 'Last chance!';
+    document.getElementById('wheelHint').textContent = 'Your final spin — go for the jackpot!';
+    btnSpin.disabled = false;
+  });
+
+  document.getElementById('popupWin75Btn').addEventListener('click', function(){
+    document.getElementById('popupWin75').classList.remove('is-open');
+    showScreen('screenWin');
+    startTimer();
+  });
+
+  // ===== SCREEN NAVIGATION =====
+  function showScreen(id){
+    var screens = document.querySelectorAll('.screen');
+    for(var i = 0; i < screens.length; i++){
+      screens[i].classList.remove('is-active');
+    }
+    document.getElementById(id).classList.add('is-active');
+    window.scrollTo(0, 0);
+  }
+
+  document.getElementById('btnGoSpin').addEventListener('click', function(){
+    showScreen('screenWheel');
+  });
+
+  // ===== COUNTDOWN TIMER =====
+  function startTimer(){
+    var total = 299; // 4:59
+    var el = document.getElementById('timerCount');
+    var interval = setInterval(function(){
+      total--;
+      if(total <= 0){
+        clearInterval(interval);
+        el.textContent = '00:00';
+        return;
+      }
+      var m = Math.floor(total / 60);
+      var s = total % 60;
+      el.textContent = (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s);
+    }, 1000);
+  }
+})();
+</script>
+
+</body></html>
