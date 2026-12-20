@@ -536,9 +536,11 @@ CASHBACK</span></div>
 
     var targetDeg = targets[spinNum];
     var fullSpins = 5 + spinNum * 2;
-    var totalDeg = fullSpins * 360 + (360 - targetDeg);
-
-    currentRotation += totalDeg;
+    var stopAngle = (360 - targetDeg) % 360;
+    var minRotation = currentRotation + fullSpins * 360;
+    var remainder = minRotation % 360;
+    var extra = (stopAngle - remainder + 360) % 360;
+    currentRotation = minRotation + extra;
     wheel.style.transition = 'transform 4.5s cubic-bezier(0.17, 0.67, 0.12, 0.99)';
     wheel.style.transform = 'rotate(' + currentRotation + 'deg)';
 
