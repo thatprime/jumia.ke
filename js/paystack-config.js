@@ -4,7 +4,7 @@
  * or test key (pk_test_...) to activate instant in-site payments across ALL pages.
  */
 window.NDZAI_PAYSTACK = {
-  publicKey: 'pk_test_REPLACE_WITH_YOUR_PAYSTACK_PUBLIC_KEY',
+  publicKey: 'pk_live_01344612f679b941d64fccde53676064279cebe6',
   brandName: 'NDZAI FAMILY'
 };
 
