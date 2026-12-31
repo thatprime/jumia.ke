@@ -10,7 +10,7 @@
   <meta property="og:image" content="images/pharmacy/complete-bundle.jpg" />
   <link rel="icon" href="images/favicon.ico" type="image/x-icon" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://js.paystack.co/v1/inline.js" defer></script>
+  <script src="js/paystack-config.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -308,12 +308,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // PAYSTACK CONFIGURATION:
-    // Replace the placeholder below with your live Paystack Public Key (pk_live_...)
-    // =========================================================================
-    const PAYSTACK_PUBLIC_KEY = 'pk_test_REPLACE_WITH_YOUR_PAYSTACK_PUBLIC_KEY';
-
     const PRODUCTS = [
       {
         id: 'inventory',
@@ -584,36 +578,32 @@
       const total = getCartTotal();
       const statusEl = document.getElementById('checkout-status');
 
-      if (!PAYSTACK_PUBLIC_KEY || PAYSTACK_PUBLIC_KEY.includes('REPLACE_WITH')) {
-        statusEl.className = 'text-xs rounded-xl p-3 bg-amber-50 border border-amber-200 text-amber-900';
-        statusEl.innerHTML = '<strong>Paystack not connected yet:</strong> Add your Paystack Public Key in <code>index.html</code> (<code>PAYSTACK_PUBLIC_KEY</code>) to activate live M-Pesa &amp; Card payments.';
-        statusEl.classList.remove('hidden');
-        return;
-      }
+      if (!total) return;
 
-      if (typeof PaystackPop === 'undefined') {
-        statusEl.className = 'text-xs rounded-xl p-3 bg-red-50 border border-red-200 text-red-800';
-        statusEl.textContent = 'Paystack script is still loading. Please try again in a moment.';
-        statusEl.classList.remove('hidden');
-        return;
-      }
-
-      const handler = PaystackPop.setup({
-        key: PAYSTACK_PUBLIC_KEY,
-        email: email,
-        amount: total * 100, // KSh in subunits (cents)
+      window.launchNdzaiPaystack({
+        amount: total,
         currency: 'KES',
-        ref: 'NDZAI-' + Math.floor(Math.random() * 1000000000 + 1),
-        metadata: {
-          custom_fields: [
-            { display_name: 'Customer Name', variable_name: 'customer_name', value: name },
-            { display_name: 'Phone / M-Pesa', variable_name: 'phone', value: phone },
-            { display_name: 'Pharmacy Name', variable_name: 'pharmacy', value: pharmacy }
-          ]
+        email: email,
+        phone: phone,
+        name: name,
+        itemName: cart.map(i => i.id + ' x' + i.qty).join(', '),
+        paymentMethod: 'mpesa',
+        extraFields: [
+          { display_name: 'Pharmacy Name', variable_name: 'pharmacy', value: pharmacy }
+        ],
+        onMissingKey: function() {
+          statusEl.className = 'text-xs rounded-xl p-3 bg-amber-50 border border-amber-200 text-amber-900';
+          statusEl.innerHTML = '<strong>Paystack not connected yet:</strong> Paste your Paystack Public Key in <code>js/paystack-config.js</code> to activate live M-Pesa &amp; Card payments.';
+          statusEl.classList.remove('hidden');
         },
-        callback: function(response) {
+        onError: function(err) {
+          statusEl.className = 'text-xs rounded-xl p-3 bg-red-50 border border-red-200 text-red-800';
+          statusEl.textContent = err;
+          statusEl.classList.remove('hidden');
+        },
+        onSuccess: function(response) {
           statusEl.className = 'text-xs rounded-xl p-3 bg-emerald-50 border border-emerald-200 text-emerald-900';
-          statusEl.innerHTML = '<strong>Payment successful!</strong> Reference: ' + response.reference + '. Your templates are ready.';
+          statusEl.innerHTML = '<strong>Payment successful via Paystack!</strong> Reference: ' + response.reference + '. Your templates are ready.';
           statusEl.classList.remove('hidden');
           cart = [];
           saveCart();
@@ -624,8 +614,6 @@
           statusEl.classList.remove('hidden');
         }
       });
-
-      handler.openIframe();
     });
 
     renderProducts();

@@ -2,486 +2,333 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Checkout - Apple 5-in-1 Ultimate Ecosystem Combo | JUMIA Kenya</title>
 <link rel="icon" href="images/favicon.ico" type="image/x-icon">
-
+<script src="js/paystack-config.js"></script>
+<script src="js/physical-checkout.js"></script>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background: #f5f5f5;
   color: #111;
+  min-height: 100vh;
 }
-
-.topbar {
+.header {
   background: #fff;
-  padding: 14px 16px;
+  padding: 14px 20px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  border-bottom: 3px solid #f68b1e;
+  justify-content: space-between;
+  border-bottom: 1px solid #e8e8e8;
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 20;
 }
+.header-brand { display: flex; align-items: center; gap: 6px; text-decoration: none; }
+.header-brand-text { font-size: 22px; font-weight: 900; color: #111; letter-spacing: -0.5px; text-transform: uppercase; }
+.header-star { width: 22px; height: 22px; background: #f68b1e; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.header-star svg { width: 12px; height: 12px; fill: #fff; }
+.back-link { font-size: 13px; font-weight: 600; color: #555; text-decoration: none; }
+.back-link:hover { color: #f68b1e; }
 
-.topbar-back {
-  position: absolute;
-  left: 16px;
-  color: #555;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-}
-.topbar-back:hover { color: #f68b1e; }
+.main { max-width: 540px; margin: 0 auto; padding: 20px 16px 60px; }
+.step-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; font-size: 12px; font-weight: 700; color: #777; }
+.step-pill { padding: 4px 10px; border-radius: 999px; background: #e5e7eb; color: #444; }
+.step-pill.active { background: #16a34a; color: #fff; }
 
-.topbar-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  text-decoration: none;
-}
-
-.topbar-logo {
-  font-size: 24px;
-  font-weight: 900;
-  color: #111;
-  letter-spacing: -0.5px;
-}
-
-.topbar-star {
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background: #f68b1e;
-  color: #fff;
-  font-size: 12px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.content {
-  max-width: 480px;
-  margin: 0 auto;
-  padding: 24px 16px 60px;
-}
-
-.page-title {
-  font-size: 22px;
-  font-weight: 800;
-  color: #111;
-  margin-bottom: 16px;
-}
-
-.type-toggle { display: flex; margin-bottom: 24px; }
-
-.type-btn {
-  flex: 1;
-  height: 40px;
-  border: 2px solid #f68b1e;
-  background: #f68b1e;
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
-  border-radius: 6px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  letter-spacing: 0.2px;
-}
-
-.field {
-  position: relative;
-  margin-bottom: 0;
-  border-bottom: 1px solid #e0e0e0;
-  padding: 16px 12px 10px;
+.section-title { font-size: 21px; font-weight: 800; color: #111; margin-bottom: 4px; }
+.section-sub { font-size: 13px; color: #666; margin-bottom: 18px; }
+.form-card, .review-card {
   background: #fff;
-}
-
-.field:first-of-type { border-radius: 8px 8px 0 0; }
-.field:last-of-type  { border-radius: 0 0 8px 8px; border-bottom: none; }
-
-.field-label {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  color: #f68b1e;
-  margin-bottom: 4px;
-  letter-spacing: 0.2px;
-}
-
-.field-input,
-.field-select {
-  width: 100%;
-  border: 0;
-  outline: none;
-  font-size: 15px;
-  font-family: inherit;
-  color: #333;
-  background: transparent;
-  padding: 0;
-}
-
-.field-input::placeholder { color: #bbb; }
-.field-select {
-  -webkit-appearance: none;
-  appearance: none;
-  cursor: pointer;
-}
-
-.form-card {
-  background: #fff;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
-  margin-bottom: 8px;
-}
-
-.save-btn {
-  width: 100%;
-  height: 52px;
-  border-radius: 8px;
-  border: 0;
-  background: #f68b1e;
-  color: #fff;
-  font-weight: 700;
-  font-size: 16px;
-  cursor: pointer;
-  margin-top: 24px;
-  letter-spacing: 0.3px;
-  box-shadow: 0 4px 12px rgba(246,139,30,0.3);
-}
-.save-btn:hover { background: #d47615; }
-.save-btn:active { transform: scale(.99); opacity: .9; }
-
-.order-review { display: none; }
-
-.saved-btn {
-  width: 100%;
-  height: 50px;
-  border-radius: 8px;
-  border: 0;
-  background: #2fce6b;
-  color: #fff;
-  font-weight: 700;
-  font-size: 15px;
-  cursor: default;
-  margin-bottom: 20px;
-}
-
-.review-card {
-  background: #fff;
-  border-radius: 8px;
-  padding: 18px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
-  margin-bottom: 16px;
-}
-
-.review-title { font-size: 20px; font-weight: 800; color: #111; margin-bottom: 16px; }
-.review-label { font-size: 12px; font-weight: 700; color: #888; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.4px; }
-.review-value { font-size: 15px; color: #111; margin-bottom: 14px; font-weight: 500; }
-
-.badge-residential {
-  display: inline-block;
-  background: #282828;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  padding: 4px 10px;
-  border-radius: 4px;
-  margin-bottom: 6px;
-  text-transform: uppercase;
-}
-
-.review-address { font-size: 14px; color: #444; margin-bottom: 4px; line-height: 1.5; }
-.review-underline { width: 20px; height: 2px; background: #f68b1e; margin: 8px 0 16px; }
-.delivery-date { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 2px; }
-.delivery-detail { font-size: 14px; color: #444; }
-
-.items-label {
-  font-size: 12px;
-  font-weight: 700;
-  color: #999;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-
-.item-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 0;
-  border-top: 1px solid #eee;
-  border-bottom: 1px solid #eee;
+  border-radius: 12px;
+  padding: 20px 18px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
   margin-bottom: 14px;
 }
-
-.item-img {
-  width: 72px;
-  height: 72px;
-  object-fit: contain;
-  border: 1px solid #eee;
-  border-radius: 6px;
-  flex: 0 0 auto;
-  background: #fff;
-  padding: 4px;
-}
-
-.item-name { font-size: 14px; font-weight: 700; color: #111; line-height: 1.4; }
-.item-sub { font-size: 12px; color: #666; margin-top: 3px; line-height: 1.35; }
-.item-price { font-size: 16px; font-weight: 800; color: #f68b1e; margin-top: 6px; }
-
-.summary-line {
-  display: flex;
-  justify-content: space-between;
+.field-group { margin-bottom: 14px; }
+.field-group label { display: block; font-size: 13px; font-weight: 700; color: #333; margin-bottom: 5px; }
+.field-group input, .field-group select {
+  width: 100%;
+  height: 44px;
+  border: 1.5px solid #d4d4d4;
+  border-radius: 8px;
+  padding: 0 12px;
   font-size: 14px;
-  color: #555;
+  color: #111;
+  background: #fff;
+  outline: none;
+  transition: border-color .15s;
+}
+.field-group input:focus, .field-group select:focus { border-color: #16a34a; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.save-btn {
+  width: 100%;
+  height: 48px;
+  background: #f68b1e;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 6px;
+}
+.save-btn:hover { background: #e07a10; }
+
+#orderReview { display: none; }
+.saved-btn {
+  width: 100%;
+  height: 42px;
+  background: #16a34a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.review-title { font-size: 18px; font-weight: 800; color: #111; margin-bottom: 12px; }
+.review-label { font-size: 11px; font-weight: 700; color: #888; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.4px; }
+.review-value { font-size: 14px; color: #111; font-weight: 600; margin-bottom: 12px; }
+.badge-residential {
+  display: inline-block;
+  border: 1px solid #f68b1e;
+  color: #f68b1e;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
   margin-bottom: 6px;
 }
-.summary-total {
-  display: flex;
-  justify-content: space-between;
-  font-size: 16px;
-  font-weight: 800;
-  color: #111;
-  border-top: 1px solid #eee;
-  padding-top: 10px;
-  margin: 10px 0 18px;
-}
+.review-address { font-size: 13px; color: #333; line-height: 1.5; margin-bottom: 10px; }
+.delivery-date { font-size: 14px; font-weight: 700; color: #16a34a; margin-bottom: 2px; }
+.delivery-detail { font-size: 13px; color: #555; }
+
+.items-label { font-size: 11px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+.item-row { display: flex; gap: 12px; align-items: center; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid #eee; }
+.item-img { width: 68px; height: 68px; object-fit: contain; border-radius: 8px; border: 1px solid #eee; background: #fafafa; flex-shrink: 0; }
+.item-name { font-size: 14px; font-weight: 700; color: #111; line-height: 1.35; }
+.item-sub { font-size: 12px; color: #666; margin-top: 2px; }
+.item-price { font-size: 16px; font-weight: 800; color: #f68b1e; margin-top: 4px; }
 
 .payment-option {
+  border: 1.5px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
   display: flex;
   align-items: center;
   gap: 10px;
-  border: 1.5px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 12px;
-  margin-bottom: 10px;
   cursor: pointer;
+  transition: border-color .15s, background .15s;
 }
-.payment-option.active {
-  border-color: #f68b1e;
-  background: #fff7ed;
+.payment-option.active { border-color: #16a34a; background: #f0fdf4; }
+.payment-badge { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 5px; color: #fff; flex-shrink: 0; }
+
+.mpesa-box {
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 12px 0;
 }
-.payment-badge {
-  padding: 3px 8px;
-  border-radius: 4px;
-  font-size: 11px;
+.mpesa-box label { display: block; font-size: 12px; font-weight: 700; color: #166534; margin-bottom: 6px; }
+.mpesa-box input {
+  width: 100%;
+  height: 42px;
+  border: 1.5px solid #4ade80;
+  border-radius: 8px;
+  padding: 0 12px;
+  font-size: 14px;
   font-weight: 700;
-  color: #fff;
+  color: #111;
+  background: #fff;
+}
+.mpesa-hint { font-size: 11px; color: #15803d; margin-top: 5px; }
+
+.summary-line { display: flex; justify-content: space-between; font-size: 13px; color: #555; margin-bottom: 6px; }
+.summary-total { display: flex; justify-content: space-between; font-size: 17px; font-weight: 800; color: #111; padding-top: 10px; margin-top: 8px; border-top: 1px solid #eee; }
+
+#paymentStatusBox {
+  display: none;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 12px;
 }
 
 .complete-btn {
   width: 100%;
-  height: 52px;
-  border-radius: 8px;
-  border: 0;
-  background: #f68b1e;
+  height: 50px;
+  background: #16a34a;
   color: #fff;
-  font-weight: 700;
   font-size: 16px;
+  font-weight: 800;
+  border: none;
+  border-radius: 10px;
   cursor: pointer;
-  letter-spacing: 0.3px;
-  box-shadow: 0 4px 12px rgba(246,139,30,0.3);
-  margin-top: 8px;
+  margin-top: 14px;
+  box-shadow: 0 4px 12px rgba(22,163,74,0.25);
 }
-.complete-btn:hover { background: #d47615; }
-.complete-btn:active { transform: scale(.99); opacity: .9; }
-
+.complete-btn:hover { background: #15803d; }
 .edit-link {
   display: block;
   width: 100%;
-  background: transparent;
-  border: 0;
-  color: #f68b1e;
+  text-align: center;
   font-size: 13px;
   font-weight: 600;
+  color: #555;
   margin-top: 12px;
   cursor: pointer;
+  background: none;
+  border: none;
 }
-
-.secure-note {
-  text-align: center;
-  font-size: 12px;
-  color: #999;
-  margin-top: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-}
+.secure-note { text-align: center; font-size: 12px; color: #888; margin-top: 10px; }
 
 .confirmation-box {
   display: none;
   background: #fff;
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 28px 20px;
   text-align: center;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
 }
 .confirmation-icon {
   width: 56px;
   height: 56px;
-  border-radius: 999px;
+  border-radius: 50%;
   background: #dcfce7;
   color: #16a34a;
   font-size: 28px;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 14px;
+  margin: 0 auto 14px;
 }
 </style>
 </head>
-
 <body>
 
-<div class="topbar">
-  <a class="topbar-back" href="apple-combo.html">&larr; Back</a>
-  <a class="topbar-brand" href="apple-combo.html">
-    <span class="topbar-logo">JUMIA</span>
-    <span class="topbar-star">&#9733;</span>
+<header class="header">
+  <a href="applecombo" class="header-brand">
+    <span class="header-brand-text">JUMIA</span>
+    <span class="header-star"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span>
   </a>
-</div>
+  <a href="applecombo" class="back-link">&larr; Back to Product</a>
+</header>
 
-<div class="content">
-
-  <!-- DELIVERY FORM -->
+<div class="main">
+  <!-- STEP 1: DELIVERY DETAILS -->
   <div id="formSection">
-    <h1 class="page-title">Delivery Details</h1>
-
-    <div class="type-toggle">
-      <button class="type-btn" type="button">Residential Delivery &mdash; FREE</button>
+    <div class="step-bar">
+      <span class="step-pill active">1. Delivery</span>
+      <span>&rarr;</span>
+      <span class="step-pill">2. M-Pesa Payment</span>
     </div>
+    <h1 class="section-title">Delivery Details</h1>
+    <p class="section-sub">Enter your delivery address and M-Pesa phone number to complete your order right here.</p>
 
     <form id="deliveryForm" autocomplete="on">
       <div class="form-card">
-        <div class="field">
-          <label class="field-label" for="recipientName">Recipient Name *</label>
-          <input class="field-input" type="text" id="recipientName" name="name" placeholder="e.g. Brian Mwangi" autocomplete="name" required>
+        <div class="field-group">
+          <label for="recipientName">Full Name *</label>
+          <input type="text" id="recipientName" placeholder="e.g. Brian Kamau" required>
         </div>
-        <div class="field">
-          <label class="field-label" for="recipientMobile">Phone Number (M-Pesa) *</label>
-          <input class="field-input" type="tel" id="recipientMobile" name="phone" placeholder="e.g. 0712 345 678" autocomplete="tel" required>
+        <div class="row-2">
+          <div class="field-group">
+            <label for="recipientMobile">M-Pesa Phone Number *</label>
+            <input type="tel" id="recipientMobile" placeholder="07XX XXX XXX" required>
+          </div>
+          <div class="field-group">
+            <label for="recipientEmail">Email (Optional Receipt)</label>
+            <input type="email" id="recipientEmail" placeholder="you@email.com">
+          </div>
         </div>
-        <div class="field">
-          <label class="field-label" for="streetAddress">Street Address *</label>
-          <input class="field-input" type="text" id="streetAddress" name="street" placeholder="e.g. 12 Kenyatta Avenue" autocomplete="street-address" required>
+        <div class="field-group">
+          <label for="streetAddress">Street / Building / Apartment *</label>
+          <input type="text" id="streetAddress" placeholder="e.g. Ngong Road, House 14" required>
         </div>
-        <div class="field">
-          <label class="field-label" for="area">Area / Landmark</label>
-          <input class="field-input" type="text" id="area" name="area" placeholder="e.g. Near Sarit Centre">
+        <div class="field-group">
+          <label for="area">Estate / Area *</label>
+          <input type="text" id="area" placeholder="e.g. Kilimani / Westlands" required>
         </div>
-        <div class="field">
-          <label class="field-label" for="city">City / Town *</label>
-          <input class="field-input" type="text" id="city" name="city" placeholder="e.g. Westlands" autocomplete="address-level2" required>
+        <div class="row-2">
+          <div class="field-group">
+            <label for="city">City / Town *</label>
+            <input type="text" id="city" placeholder="e.g. Nairobi" required>
+          </div>
+          <div class="field-group">
+            <label for="state">County *</label>
+            <select id="state" required>
+              <option value="Nairobi" selected>Nairobi</option>
+              <option value="Mombasa">Mombasa</option>
+              <option value="Kisumu">Kisumu</option>
+              <option value="Nakuru">Nakuru</option>
+              <option value="Eldoret / Uasin Gishu">Eldoret / Uasin Gishu</option>
+              <option value="Kiambu">Kiambu</option>
+              <option value="Machakos">Machakos</option>
+              <option value="Kajiado">Kajiado</option>
+              <option value="Nyeri">Nyeri</option>
+              <option value="Meru">Meru</option>
+              <option value="Kilifi">Kilifi</option>
+              <option value="Kakamega">Kakamega</option>
+              <option value="Kisii">Kisii</option>
+              <option value="Other County">Other County</option>
+            </select>
+          </div>
         </div>
-        <div class="field">
-          <label class="field-label" for="state">County *</label>
-          <select class="field-select" id="state" name="state" required>
-            <option value="">Select County</option>
-            <option>Baringo</option>
-            <option>Bomet</option>
-            <option>Bungoma</option>
-            <option>Busia</option>
-            <option>Elgeyo-Marakwet</option>
-            <option>Embu</option>
-            <option>Garissa</option>
-            <option>Homa Bay</option>
-            <option>Isiolo</option>
-            <option>Kajiado</option>
-            <option>Kakamega</option>
-            <option>Kericho</option>
-            <option>Kiambu</option>
-            <option>Kilifi</option>
-            <option>Kirinyaga</option>
-            <option>Kisii</option>
-            <option>Kisumu</option>
-            <option>Kitui</option>
-            <option>Kwale</option>
-            <option>Laikipia</option>
-            <option>Lamu</option>
-            <option>Machakos</option>
-            <option>Makueni</option>
-            <option>Mandera</option>
-            <option>Marsabit</option>
-            <option>Meru</option>
-            <option>Migori</option>
-            <option>Mombasa</option>
-            <option>Murang'a</option>
-            <option>Nairobi</option>
-            <option>Nakuru</option>
-            <option>Nandi</option>
-            <option>Narok</option>
-            <option>Nyamira</option>
-            <option>Nyandarua</option>
-            <option>Nyeri</option>
-            <option>Samburu</option>
-            <option>Siaya</option>
-            <option>Taita-Taveta</option>
-            <option>Tana River</option>
-            <option>Tharaka-Nithi</option>
-            <option>Trans-Nzoia</option>
-            <option>Turkana</option>
-            <option>Uasin Gishu</option>
-            <option>Vihiga</option>
-            <option>Wajir</option>
-            <option>West Pokot</option>
-          </select>
-        </div>
+        <button type="submit" class="save-btn">Continue to M-Pesa Payment &rarr;</button>
       </div>
-
-      <button class="save-btn" type="submit">Save &amp; Review Order</button>
     </form>
   </div>
 
-  <!-- ORDER REVIEW -->
-  <div class="order-review" id="orderReview">
-
+  <!-- STEP 2: ORDER REVIEW & IN-SITE M-PESA PAYMENT -->
+  <div id="orderReview">
+    <div class="step-bar">
+      <span class="step-pill">1. Delivery</span>
+      <span>&rarr;</span>
+      <span class="step-pill active">2. M-Pesa Payment</span>
+    </div>
     <button class="saved-btn" type="button">&#10003; Delivery Details Saved</button>
 
     <div class="review-card">
-      <h2 class="review-title">Order Review</h2>
-
-      <div class="review-label">Delivery Method</div>
-      <div class="review-value">Jumia Express Doorstep Delivery &mdash; FREE</div>
-
+      <h2 class="review-title">Delivery Summary</h2>
       <div class="review-label">Delivery Address</div>
       <div><span class="badge-residential">RESIDENTIAL</span></div>
       <div class="review-address" id="reviewAddress"></div>
-      <div class="review-underline"></div>
-
       <div class="delivery-date" id="deliveryDate"></div>
-      <div class="delivery-detail">Insured Express Delivery &bull; FREE across Kenya</div>
+      <div class="delivery-detail">Insured Express Delivery &bull; FREE</div>
     </div>
 
     <div class="review-card">
-      <div class="items-label">Items for Delivery</div>
+      <div class="items-label">Order Summary</div>
       <div class="item-row">
         <img class="item-img" src="images/apple-combo/apple-combo-1.jpg" alt="Apple 5-in-1 Ultimate Ecosystem Combo">
         <div>
           <div class="item-name">Apple 5-in-1 Ultimate Ecosystem Combo</div>
-          <div class="item-sub">MacBook Air M3 &bull; iPhone 16 Pro Max &bull; iPad Pro &bull; Apple Watch Ultra 2 &bull; AirPods Pro (2nd Gen)</div>
-          <div class="item-price" id="itemPrice">KSh 349,999</div>
+          <div class="item-sub">MacBook Air M3 • iPad Pro • iPhone 16 Pro Max • Apple Watch • AirPods Pro</div>
+          <div class="item-price" id="itemPrice"></div>
         </div>
       </div>
 
-      <div class="items-label">Payment Method</div>
+      <div class="items-label">Choose Payment Method</div>
       <label class="payment-option active" data-payment="mpesa">
         <input type="radio" name="payment" value="mpesa" checked>
         <span class="payment-badge" style="background:#16a34a;">M-Pesa</span>
-        <span style="font-size:14px;font-weight:600;color:#111;">M-Pesa Express (Pay via STK Push)</span>
+        <span style="font-size:14px;font-weight:700;color:#111;">M-Pesa Express (Instant STK Push)</span>
       </label>
       <label class="payment-option" data-payment="bank">
         <input type="radio" name="payment" value="bank">
-        <span class="payment-badge" style="background:#2563eb;">Bank</span>
-        <span style="font-size:14px;font-weight:600;color:#111;">Bank Transfer / Card</span>
+        <span class="payment-badge" style="background:#2563eb;">Card</span>
+        <span style="font-size:14px;font-weight:600;color:#111;">Visa / Mastercard / Bank Transfer</span>
       </label>
       <label class="payment-option" data-payment="pod">
         <input type="radio" name="payment" value="pod">
@@ -489,132 +336,59 @@ body {
         <span style="font-size:14px;font-weight:600;color:#111;">Pay on Delivery (Major Towns)</span>
       </label>
 
-      <div class="summary-line" style="margin-top:16px;">
-        <span>Bundle Price</span>
-        <span style="text-decoration:line-through;color:#999;" id="origPrice">KSh 549,999</span>
+      <div class="mpesa-box" id="mpesaQuickBox">
+        <label for="mpesaPhoneConfirm">M-Pesa Number for STK Push Prompt</label>
+        <input type="tel" id="mpesaPhoneConfirm" placeholder="07XX XXX XXX">
+        <div class="mpesa-hint">You will enter your M-Pesa PIN directly on your phone via Paystack secure prompt.</div>
+      </div>
+
+      <div class="summary-line" style="margin-top:14px;">
+        <span>Original Price</span>
+        <span style="text-decoration:line-through;color:#999;" id="origPrice"></span>
       </div>
       <div class="summary-line">
-        <span>Combo Savings</span>
-        <span style="color:#16a34a;font-weight:600;" id="savingsAmount">- KSh 200,000</span>
+        <span>Discount Savings</span>
+        <span style="color:#16a34a;font-weight:600;" id="savingsAmount"></span>
       </div>
       <div class="summary-line">
-        <span>Insured Delivery</span>
+        <span>Delivery</span>
         <span style="color:#16a34a;font-weight:600;">FREE</span>
       </div>
       <div class="summary-total">
-        <span>Total</span>
-        <span id="totalPrice">KSh 349,999</span>
+        <span>Total to Pay</span>
+        <span id="totalPrice"></span>
       </div>
 
-      <button class="complete-btn" type="button" id="completeBtn">Complete Purchase</button>
+      <div id="paymentStatusBox"></div>
+      <button class="complete-btn" type="button" id="completeBtn">Pay with M-Pesa</button>
       <button class="edit-link" type="button" id="editBtn">Edit Delivery Details</button>
-      <div class="secure-note">&#128274; Secure &amp; encrypted checkout</div>
+      <div class="secure-note">&#128274; Secured in-site checkout powered by Paystack &amp; M-Pesa</div>
     </div>
-
   </div>
 
-  <!-- CONFIRMATION -->
+  <!-- STEP 3: IN-SITE CONFIRMATION -->
   <div class="confirmation-box" id="confirmationBox">
     <div class="confirmation-icon">&#10003;</div>
-    <h2 style="font-size:22px;font-weight:800;margin-bottom:8px;">Order Reserved!</h2>
-    <p style="font-size:14px;color:#555;line-height:1.6;margin-bottom:14px;">
-      Thank you for shopping with JUMIA Kenya. Your order reference is <strong id="orderRef"></strong>.
+    <h2 style="font-size:22px;font-weight:800;margin-bottom:8px;">Order Confirmed!</h2>
+    <p style="font-size:14px;color:#555;line-height:1.6;margin-bottom:10px;">
+      Thank you for your order. Reference: <strong id="orderRef"></strong>
     </p>
-    <p style="font-size:13px;color:#777;margin-bottom:20px;">
-      This is a local preview confirmation. Connect your live payment gateway URL in <code>ORDER_CONFIG.redirectUrl</code> to process payments.
-    </p>
-    <a href="apple-combo.html" style="display:inline-block;background:#f68b1e;color:#fff;font-weight:700;padding:12px 24px;border-radius:8px;text-decoration:none;">
+    <p id="confirmationNote" style="font-size:13px;color:#555;line-height:1.6;margin-bottom:20px;"></p>
+    <a href="applecombo" style="display:inline-block;background:#f68b1e;color:#fff;font-weight:700;padding:12px 24px;border-radius:8px;text-decoration:none;">
       Back to Product Page
     </a>
   </div>
-
 </div>
 
 <script>
-const ORDER_CONFIG = {
+window.initPhysicalCheckout({
+  itemName: "Apple 5-in-1 Ultimate Ecosystem Combo",
   price: 349999,
-  originalPrice: 549999,
-  redirectUrl: '' // Set your live payment URL here when ready
-};
-
-function formatKSh(val) {
-  return 'KSh ' + val.toLocaleString('en-KE');
-}
-
-document.getElementById('itemPrice').textContent = formatKSh(ORDER_CONFIG.price);
-document.getElementById('origPrice').textContent = formatKSh(ORDER_CONFIG.originalPrice);
-document.getElementById('savingsAmount').textContent = '- ' + formatKSh(ORDER_CONFIG.originalPrice - ORDER_CONFIG.price);
-document.getElementById('totalPrice').textContent = formatKSh(ORDER_CONFIG.price);
-
-function getDeliveryDate() {
-  const d = new Date();
-  d.setDate(d.getDate() + 2);
-  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  return days[d.getDay()] + ', ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
-}
-
-document.querySelectorAll('.payment-option').forEach(function(opt) {
-  opt.addEventListener('click', function() {
-    document.querySelectorAll('.payment-option').forEach(function(el) { el.classList.remove('active'); });
-    opt.classList.add('active');
-    opt.querySelector('input').checked = true;
-  });
-});
-
-document.getElementById('deliveryForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-
-  const name   = document.getElementById('recipientName').value.trim();
-  const phone  = document.getElementById('recipientMobile').value.trim();
-  const street = document.getElementById('streetAddress').value.trim();
-  const area   = document.getElementById('area').value.trim();
-  const city   = document.getElementById('city').value.trim();
-  const state  = document.getElementById('state').value.trim();
-
-  const reviewEl = document.getElementById('reviewAddress');
-  reviewEl.innerHTML = '';
-
-  const line1 = [street, area].filter(Boolean).join(', ');
-  const line2 = [city, state].filter(Boolean).join(', ');
-
-  if (line1) {
-    reviewEl.appendChild(document.createTextNode(line1));
-    reviewEl.appendChild(document.createElement('br'));
-  }
-  if (line2) {
-    reviewEl.appendChild(document.createTextNode(line2));
-    reviewEl.appendChild(document.createElement('br'));
-  }
-  const strong = document.createElement('strong');
-  strong.textContent = name;
-  reviewEl.appendChild(strong);
-  reviewEl.appendChild(document.createTextNode(' \u2022 ' + phone));
-
-  document.getElementById('deliveryDate').textContent = 'Estimated Delivery: ' + getDeliveryDate();
-  document.getElementById('formSection').style.display = 'none';
-  document.getElementById('orderReview').style.display = 'block';
-  window.scrollTo(0, 0);
-});
-
-document.getElementById('editBtn').addEventListener('click', function() {
-  document.getElementById('orderReview').style.display = 'none';
-  document.getElementById('formSection').style.display = 'block';
-  window.scrollTo(0, 0);
-});
-
-document.getElementById('completeBtn').addEventListener('click', function() {
-  if (ORDER_CONFIG.redirectUrl) {
-    window.location.href = ORDER_CONFIG.redirectUrl;
-    return;
-  }
-  const ref = 'JM-KE-' + Math.floor(100000 + Math.random() * 900000);
-  document.getElementById('orderRef').textContent = ref;
-  document.getElementById('orderReview').style.display = 'none';
-  document.getElementById('confirmationBox').style.display = 'block';
-  window.scrollTo(0, 0);
+  originalPrice: 499999,
+  currency: "KES",
+  currencySymbol: "KSh",
+  deliveryDays: 2
 });
 </script>
-
 </body>
 </html>
