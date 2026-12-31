@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NDZAI FAMILY | Painel de Vendas &amp; M-Pesa</title>
+  <link rel="icon" href="/images/favicon.ico" type="image/x-icon" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
+
+  <!-- Login Overlay -->
+  <div id="loginView" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-black text-xl">+</div>
+        <div>
+          <h1 class="font-extrabold text-lg text-white leading-tight">NDZAI FAMILY</h1>
+          <p class="text-xs text-slate-400">Painel Administrativo &amp; Paystack</p>
+        </div>
+      </div>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Senha do Painel</label>
+          <input type="password" id="adminPassword" required placeholder="Digite a senha" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div id="loginError" class="hidden text-xs text-red-400 bg-red-950/50 border border-red-900 rounded-lg p-2.5"></div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
+          Entrar no Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dashboard View -->
+  <div id="dashboardView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-black text-xl">+</div>
+        <div>
+          <h1 class="font-extrabold text-xl text-white">NDZAI FAMILY • Painel de Vendas</h1>
+          <p class="text-xs text-slate-400">Acompanhamento de vendas, tentativas, taxa de aprovação e saldo em KSh &amp; USD</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="syncBtn" onclick="syncPaystack()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-emerald-400 transition">
+          ↻ Sincronizar Paystack
+        </button>
+        <a href="/" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition">
+          Ver Loja
+        </a>
+        <button onclick="logout()" class="px-3.5 py-2 rounded-xl bg-red-950/60 hover:bg-red-900/60 border border-red-900 text-xs font-bold text-red-300 transition">
+          Sair
+        </button>
+      </div>
+    </div>
+
+    <!-- Period Filters -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-2" id="rangePills">
+        <button data-range="today" class="range-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 border border-slate-800 text-slate-300 hover:border-emerald-500 transition">Hoje</button>
+        <button data-range="yesterday" class="range-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 border border-slate-800 text-slate-300 hover:border-emerald-500 transition">Ontem</button>
+        <button data-range="7d" class="range-btn px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white transition">7 Dias</button>
+        <button data-range="30d" class="range-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 border border-slate-800 text-slate-300 hover:border-emerald-500 transition">30 Dias</button>
+        <button data-range="all" class="range-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 border border-slate-800 text-slate-300 hover:border-emerald-500 transition">Tudo</button>
+      </div>
+      <div id="rateInfo" class="text-xs text-slate-400"></div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Vendas Aprovadas (Período)</p>
+        <p id="kpiKes" class="text-2xl font-extrabold text-emerald-400 mt-2">KSh 0</p>
+        <p id="kpiUsd" class="text-sm font-bold text-slate-300 mt-1">$0.00 USD</p>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Saldo Paystack</p>
+        <p id="kpiBalance" class="text-2xl font-extrabold text-white mt-2">—</p>
+        <p id="kpiBalanceSub" class="text-xs text-slate-400 mt-1">Configure PAYSTACK_SECRET_KEY na VPS</p>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Tentativas vs Aprovadas</p>
+        <p id="kpiAttempts" class="text-2xl font-extrabold text-white mt-2">0 / 0</p>
+        <p id="kpiBreakdown" class="text-xs text-slate-400 mt-1">0 pendentes • 0 abandonadas/falhas</p>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Taxa de Aprovação</p>
+        <p id="kpiRate" class="text-2xl font-extrabold text-amber-400 mt-2">0%</p>
+        <div class="w-full bg-slate-800 rounded-full h-2 mt-3">
+          <div id="kpiRateBar" class="bg-emerald-500 h-2 rounded-full transition-all" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+      <h2 class="text-sm font-bold text-slate-200 mb-4">Receita (KSh) &amp; Tentativas por Dia</h2>
+      <div class="h-64">
+        <canvas id="salesChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Transactions Table -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h2 class="text-base font-bold text-white">Transações e Tentativas</h2>
+        <div class="flex flex-wrap gap-2">
+          <select id="statusFilter" onchange="renderTable()" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white">
+            <option value="all">Todos os Status</option>
+            <option value="success">Aprovadas</option>
+            <option value="pending">Pendentes</option>
+            <option value="abandoned">Abandonadas</option>
+            <option value="failed">Falhas</option>
+          </select>
+          <input type="text" id="searchInput" oninput="renderTable()" placeholder="Buscar nome, M-Pesa ou ref..." class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white w-52" />
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-950/60 text-slate-400 uppercase">
+            <tr>
+              <th class="px-4 py-3">Data</th>
+              <th class="px-4 py-3">Cliente / M-Pesa</th>
+              <th class="px-4 py-3">Produto</th>
+              <th class="px-4 py-3">Valor (KSh / USD)</th>
+              <th class="px-4 py-3">Canal</th>
+              <th class="px-4 py-3">Status</th>
+              <th class="px-4 py-3">Referência</th>
+            </tr>
+          </thead>
+          <tbody id="txBody" class="divide-y divide-slate-800 text-slate-200"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let token = localStorage.getItem('ndzai_admin_token') || '';
+    let activeRange = '7d';
+    let lastData = null;
+    let chartInstance = null;
+
+    function checkAuth() {
+      if (token) {
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('dashboardView').classList.remove('hidden');
+        loadDashboard();
+      } else {
+        document.getElementById('loginView').classList.remove('hidden');
+        document.getElementById('dashboardView').classList.add('hidden');
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const password = document.getElementById('adminPassword').value;
+      const errEl = document.getElementById('loginError');
+      errEl.classList.add('hidden');
+
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        errEl.textContent = data.error || 'Senha incorreta';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      token = data.token;
+      localStorage.setItem('ndzai_admin_token', token);
+      checkAuth();
+    });
+
+    function logout() {
+      token = '';
+      localStorage.removeItem('ndzai_admin_token');
+      checkAuth();
+    }
+
+    document.getElementById('rangePills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.range-btn');
+      if (!btn) return;
+      activeRange = btn.dataset.range;
+      document.querySelectorAll('.range-btn').forEach(b => {
+        b.className = 'range-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 border border-slate-800 text-slate-300 hover:border-emerald-500 transition';
+      });
+      btn.className = 'range-btn px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white transition';
+      loadDashboard();
+    });
+
+    async function loadDashboard() {
+      const res = await fetch('/api/admin/dashboard?range=' + activeRange, {
+        headers: { Authorization: 'Bearer ' + token }
+      });
+      if (res.status === 401) {
+        logout();
+        return;
+      }
+      const data = await res.json();
+      lastData = data;
+
+      const k = data.kpis;
+      document.getElementById('kpiKes').textContent = 'KSh ' + Number(k.approvedKes).toLocaleString('en-KE');
+      document.getElementById('kpiUsd').textContent = '$' + Number(k.approvedUsd).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USD';
+      document.getElementById('rateInfo').textContent = 'Câmbio atual: 1 USD = ' + data.kesPerUsd.toFixed(2) + ' KSh';
+
+      if (data.paystackBalance && data.paystackBalance.length > 0) {
+        const kesBal = data.paystackBalance.find(b => b.currency === 'KES') || data.paystackBalance[0];
+        const usdEq = (kesBal.balance / data.kesPerUsd).toFixed(2);
+        document.getElementById('kpiBalance').textContent = kesBal.currency + ' ' + Number(kesBal.balance).toLocaleString('en-KE');
+        document.getElementById('kpiBalanceSub').textContent = '≈ $' + usdEq + ' USD disponível na Paystack';
+      } else if (data.hasPaystackSecret) {
+        document.getElementById('kpiBalance').textContent = 'KSh 0';
+        document.getElementById('kpiBalanceSub').textContent = 'Saldo conectado à Paystack';
+      } else {
+        document.getElementById('kpiBalance').textContent = 'KSh ' + Number(k.approvedKes).toLocaleString('en-KE');
+        document.getElementById('kpiBalanceSub').textContent = 'Adicione PAYSTACK_SECRET_KEY na VPS para saldo ao vivo';
+      }
+
+      document.getElementById('kpiAttempts').textContent = k.approvedCount + ' / ' + k.totalAttempts;
+      document.getElementById('kpiBreakdown').textContent = k.pendingCount + ' pendentes • ' + (k.abandonedCount + k.failedCount) + ' abandonadas/falhas';
+      document.getElementById('kpiRate').textContent = k.approvalRate + '%';
+      document.getElementById('kpiRateBar').style.width = Math.min(100, k.approvalRate) + '%';
+
+      renderChart(data.chartSeries);
+      renderTable();
+    }
+
+    function renderChart(series) {
+      const ctx = document.getElementById('salesChart').getContext('2d');
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: series.map(s => s.date),
+          datasets: [
+            {
+              label: 'Receita Aprovada (KSh)',
+              data: series.map(s => s.revenueKes),
+              backgroundColor: 'rgba(16, 185, 129, 0.75)',
+              borderRadius: 6,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Tentativas',
+              data: series.map(s => s.attempts),
+              type: 'line',
+              borderColor: '#f59e0b',
+              backgroundColor: '#f59e0b',
+              tension: 0.3,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#1e293b' }, ticks: { color: '#94a3b8' } },
+            y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#fbbf24' } },
+            x: { grid: { display: false }, ticks: { color: '#94a3b8' } }
+          },
+          plugins: { legend: { labels: { color: '#cbd5e1' } } }
+        }
+      });
+    }
+
+    function statusBadge(status) {
+      if (status === 'success') return '<span class="px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 font-bold">Aprovada</span>';
+      if (status === 'failed') return '<span class="px-2 py-0.5 rounded-full bg-red-950 text-red-400 border border-red-800 font-bold">Falhou</span>';
+      if (status === 'abandoned') return '<span class="px-2 py-0.5 rounded-full bg-amber-950 text-amber-400 border border-amber-800 font-bold">Abandonada</span>';
+      return '<span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 font-bold">Pendente</span>';
+    }
+
+    function renderTable() {
+      if (!lastData) return;
+      const statusVal = document.getElementById('statusFilter').value;
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const kesPerUsd = lastData.kesPerUsd || 129;
+
+      const rows = lastData.transactions.filter(t => {
+        if (statusVal !== 'all' && t.status !== statusVal) return false;
+        if (q) {
+          const hay = [t.customerName, t.phone, t.itemName, t.reference, t.email].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const tbody = document.getElementById('txBody');
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center text-slate-500">Nenhuma transação ou tentativa encontrada neste período.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(t => {
+        const dt = new Date(t.createdAt || t.updatedAt).toLocaleString('pt-BR');
+        const usd = (Number(t.amount || 0) / kesPerUsd).toFixed(2);
+        return `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="px-4 py-3 whitespace-nowrap text-slate-400">${dt}</td>
+            <td class="px-4 py-3">
+              <div class="font-bold text-white">${t.customerName || 'Cliente'}</div>
+              <div class="text-slate-400">${t.phone || t.email || '—'}</div>
+            </td>
+            <td class="px-4 py-3 max-w-[200px] truncate" title="${t.itemName}">${t.itemName || '—'}</td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              <div class="font-bold text-emerald-400">KSh ${Number(t.amount || 0).toLocaleString('en-KE')}</div>
+              <div class="text-slate-400">$${usd} USD</div>
+            </td>
+            <td class="px-4 py-3 uppercase text-slate-300 font-semibold">${t.paymentMethod || 'mpesa'}</td>
+            <td class="px-4 py-3">${statusBadge(t.status)}</td>
+            <td class="px-4 py-3 font-mono text-[11px] text-slate-400">${t.reference}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function syncPaystack() {
+      const btn = document.getElementById('syncBtn');
+      btn.textContent = 'Sincronizando...';
+      const res = await fetch('/api/admin/sync-paystack', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + token }
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.error || 'Erro ao sincronizar');
+      } else {
+        alert('Sincronizadas ' + data.synced + ' transações da Paystack!');
+        loadDashboard();
+      }
+      btn.textContent = '↻ Sincronizar Paystack';
+    }
+
+    checkAuth();
+  </script>
+</body>
+</html>

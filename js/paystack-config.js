@@ -64,6 +64,25 @@ window.launchNdzaiPaystack = function (opts) {
 
   var ref = 'NDZAI-' + Date.now() + '-' + Math.floor(100 + Math.random() * 900);
 
+  // Log payment attempt to server dashboard
+  try {
+    fetch('/api/attempts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        reference: ref,
+        itemName: opts.itemName || 'Product',
+        amount: Number(opts.amount) || 0,
+        currency: currency,
+        customerName: opts.name || 'Customer',
+        phone: phoneNormalized || opts.phone || '',
+        email: email,
+        paymentMethod: opts.paymentMethod || 'mpesa',
+        sourcePage: window.location.pathname
+      })
+    }).catch(function () {});
+  } catch (e) {}
+
   var handler = window.PaystackPop.setup({
     key: key,
     email: email,
@@ -79,11 +98,32 @@ window.launchNdzaiPaystack = function (opts) {
       ].concat(opts.extraFields || [])
     },
     callback: function (response) {
+      try {
+        fetch('/api/attempts/update', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            reference: ref,
+            paystackRef: response.reference,
+            status: 'success'
+          })
+        }).catch(function () {});
+      } catch (e) {}
       if (typeof opts.onSuccess === 'function') {
         opts.onSuccess(response, ref);
       }
     },
     onClose: function () {
+      try {
+        fetch('/api/attempts/update', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            reference: ref,
+            status: 'abandoned'
+          })
+        }).catch(function () {});
+      } catch (e) {}
       if (typeof opts.onClose === 'function') {
         opts.onClose();
       }

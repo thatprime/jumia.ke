@@ -1,0 +1,12 @@
+{
+  "name": "ndzai-family-store",
+  "version": "1.0.0",
+  "description": "NDZAI FAMILY Store, Jumia Combos, Paystack M-Pesa & Sales Dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
