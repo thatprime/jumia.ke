@@ -7,6 +7,8 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'ndzai2026';
 const PAYSTACK_SECRET_KEY = process.env.PAYSTACK_SECRET_KEY || '';
+const META_PIXEL_ID = process.env.META_PIXEL_ID || '2294005824500868';
+const META_CAPI_TOKEN = process.env.META_CAPI_TOKEN || 'EAAayFCJfm5oBTKfyn9eLOvlb2CW473cBrWY7SI6ywo9OYhD78rXOZBEEzRO9V6viwrq3kr6lfrZAjV6smyBRGk0E5JFzLYgyq53hmvuWAcHFLosPvQxBGqvQnAa8KYbfgZCIzm4aKoyYZAlbZBZAZAPBd6twIzO6MmEAJwZCUjpVRSkbTgRld1U8v2XWFRMFUAZDZD';
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 const DB_FILE = path.join(DATA_DIR, 'transactions.json');
 
@@ -356,9 +358,66 @@ app.get('/api/admin/dashboard', requireAdmin, async (req, res) => {
   });
 });
 
-// Optional CAPI compatibility
-app.post('/api/capi', (req, res) => {
-  res.json({ ok: true });
+function sha256Norm(val) {
+  if (!val) return undefined;
+  return crypto.createHash('sha256').update(String(val).trim().toLowerCase()).digest('hex');
+}
+
+async function sendMetaCapiEvent({ event_name, event_id, event_source_url, client_ip_address, client_user_agent, fbp, fbc, custom_data, user_data }) {
+  if (!META_PIXEL_ID || !META_CAPI_TOKEN) return null;
+  const ud = {};
+  if (user_data && user_data.email) ud.em = [sha256Norm(user_data.email)];
+  if (user_data && user_data.phone) ud.ph = [sha256Norm(String(user_data.phone).replace(/\D+/g, ''))];
+  if (client_ip_address) ud.client_ip_address = client_ip_address;
+  if (client_user_agent) ud.client_user_agent = client_user_agent;
+  if (fbp) ud.fbp = fbp;
+  if (fbc) ud.fbc = fbc;
+
+  const payload = {
+    data: [
+      {
+        event_name: event_name || 'PageView',
+        event_time: Math.floor(Date.now() / 1000),
+        event_id: event_id || ('srv_' + Date.now()),
+        action_source: 'website',
+        event_source_url: event_source_url || 'https://ndzaifamily.tech/',
+        user_data: ud,
+        ...(custom_data && Object.keys(custom_data).length > 0 ? { custom_data } : {})
+      }
+    ]
+  };
+
+  try {
+    const resp = await fetch(
+      `https://graph.facebook.com/v21.0/${META_PIXEL_ID}/events?access_token=${encodeURIComponent(META_CAPI_TOKEN)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }
+    );
+    return await resp.json();
+  } catch {
+    return null;
+  }
+}
+
+// Meta Conversions API endpoint
+app.post('/api/capi', async (req, res) => {
+  const body = req.body || {};
+  const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress;
+  const result = await sendMetaCapiEvent({
+    event_name: body.event_name || 'PageView',
+    event_id: body.event_id,
+    event_source_url: body.event_source_url,
+    client_ip_address: ip,
+    client_user_agent: body.client_user_agent || req.headers['user-agent'],
+    fbp: body.fbp,
+    fbc: body.fbc,
+    custom_data: body.custom_data,
+    user_data: body.user_data
+  });
+  res.json({ ok: true, meta: result });
 });
 
 // Serve static files & clean URLs

@@ -108,6 +108,14 @@ window.initPhysicalCheckout = function (config) {
       document.getElementById('formSection').style.display = 'none';
       document.getElementById('orderReview').style.display = 'block';
       window.scrollTo(0, 0);
+
+      if (typeof window.trackNdzaiEvent === 'function') {
+        window.trackNdzaiEvent('InitiateCheckout', {
+          value: Number(config.price) || 0,
+          currency: currencyCode,
+          content_name: config.itemName
+        }, { email: customerData.email, phone: customerData.phone });
+      }
     });
   }
 

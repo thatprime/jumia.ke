@@ -67,6 +67,14 @@ window.launchNdzaiPaystack = function (opts) {
 
   var ref = 'NDZAI-' + Date.now() + '-' + Math.floor(100 + Math.random() * 900);
 
+  if (typeof window.trackNdzaiEvent === 'function') {
+    window.trackNdzaiEvent('AddPaymentInfo', {
+      value: Number(opts.amount) || 0,
+      currency: currency,
+      content_name: opts.itemName || 'Product'
+    }, { email: email, phone: phoneNormalized || opts.phone || '' });
+  }
+
   // Log payment attempt to server dashboard
   try {
     fetch('/api/attempts', {
@@ -101,6 +109,13 @@ window.launchNdzaiPaystack = function (opts) {
       ].concat(opts.extraFields || [])
     },
     callback: function (response) {
+      if (typeof window.trackNdzaiEvent === 'function') {
+        window.trackNdzaiEvent('Purchase', {
+          value: Number(opts.amount) || 0,
+          currency: currency,
+          content_name: opts.itemName || 'Product'
+        }, { email: email, phone: phoneNormalized || opts.phone || '' });
+      }
       try {
         fetch('/api/attempts/update', {
           method: 'POST',
