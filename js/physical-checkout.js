@@ -149,6 +149,9 @@ window.initPhysicalCheckout = function (config) {
         return;
       }
 
+      completeBtn.disabled = true;
+      completeBtn.textContent = 'Processing Payment...';
+
       window.launchNdzaiPaystack({
         amount: config.price,
         currency: currencyCode,
@@ -161,21 +164,37 @@ window.initPhysicalCheckout = function (config) {
           { display_name: 'Delivery Address', variable_name: 'delivery_address', value: customerData.addressText }
         ],
         onMissingKey: function () {
+          completeBtn.disabled = false;
+          updatePayButtonText();
           showStatus(
             '<strong>Paystack key not connected yet:</strong> Paste your Paystack Public Key in <code>js/paystack-config.js</code> to activate live M-Pesa &amp; Card payments.',
             false
           );
         },
         onError: function (err) {
+          completeBtn.disabled = false;
+          updatePayButtonText();
           showStatus(err, true);
         },
         onSuccess: function (response) {
+          if (config.deliveryUrl) {
+            showConfirmation(
+              response.reference,
+              'Payment confirmed! Redirecting you to your order tracking page...'
+            );
+            setTimeout(function () {
+              window.location.href = config.deliveryUrl;
+            }, 1200);
+            return;
+          }
           showConfirmation(
             response.reference,
             'Payment received via Paystack (' + (selectedPayment === 'mpesa' ? 'M-Pesa ' + payPhone : 'Card / Bank') + '). Estimated delivery: ' + getDeliveryDate() + '.'
           );
         },
         onClose: function () {
+          completeBtn.disabled = false;
+          updatePayButtonText();
           showStatus('Payment window closed. You can click Pay again whenever you are ready.', false);
         }
       });
