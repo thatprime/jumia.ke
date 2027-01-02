@@ -231,10 +231,10 @@ body {
     <div class="step-bar">
       <span class="step-pill active">1. Delivery</span>
       <span>&rarr;</span>
-      <span class="step-pill">2. M-Pesa Payment</span>
+      <span class="step-pill">2. Payment</span>
     </div>
     <h1 class="section-title">Delivery Details</h1>
-    <p class="section-sub">Enter your delivery address and M-Pesa phone number to complete your order right here.</p>
+    <p class="section-sub">Enter your delivery details and email to proceed to secure payment.</p>
 
     <form id="deliveryForm" autocomplete="on">
       <div class="form-card">
@@ -242,15 +242,13 @@ body {
           <label for="recipientName">Full Name *</label>
           <input type="text" id="recipientName" placeholder="e.g. Brian Kamau" required>
         </div>
-        <div class="row-2">
-          <div class="field-group">
-            <label for="recipientMobile">M-Pesa Phone Number *</label>
-            <input type="tel" id="recipientMobile" placeholder="07XX XXX XXX" required>
-          </div>
-          <div class="field-group">
-            <label for="recipientEmail">Email (Optional Receipt)</label>
-            <input type="email" id="recipientEmail" placeholder="you@email.com">
-          </div>
+        <div class="field-group">
+          <label for="recipientEmail">Email Address * (for order confirmation &amp; receipt)</label>
+          <input type="email" id="recipientEmail" placeholder="you@email.com" required>
+        </div>
+        <div class="field-group">
+          <label for="recipientMobile">WhatsApp Number *</label>
+          <input type="tel" id="recipientMobile" placeholder="07XX XXX XXX" required>
         </div>
         <div class="field-group">
           <label for="streetAddress">Street / Building / Apartment *</label>
@@ -279,7 +277,7 @@ body {
             </select>
           </div>
         </div>
-        <button type="submit" class="save-btn">Continue to M-Pesa Payment &rarr;</button>
+        <button type="submit" class="save-btn">Continue to Payment &rarr;</button>
       </div>
     </form>
   </div>
@@ -289,7 +287,7 @@ body {
     <div class="step-bar">
       <span class="step-pill">1. Delivery</span>
       <span>&rarr;</span>
-      <span class="step-pill active">2. M-Pesa Payment</span>
+      <span class="step-pill active">2. Payment</span>
     </div>
     <button class="saved-btn" type="button">&#10003; Delivery Details Saved</button>
 

@@ -32,11 +32,7 @@ window.initPhysicalCheckout = function (config) {
 
   function updatePayButtonText() {
     if (!completeBtn) return;
-    if (selectedPayment === 'mpesa') {
-      completeBtn.textContent = 'Pay ' + formatMoney(config.price) + ' with M-Pesa';
-    } else {
-      completeBtn.textContent = 'Pay ' + formatMoney(config.price) + ' with Card / Bank';
-    }
+    completeBtn.textContent = 'Pay ' + formatMoney(config.price) + ' Now';
   }
 
   document.querySelectorAll('.payment-option').forEach(function (opt) {
@@ -148,8 +144,8 @@ window.initPhysicalCheckout = function (config) {
     completeBtn.addEventListener('click', function () {
       var payPhone = customerData.phone;
 
-      if (selectedPayment === 'mpesa' && !payPhone) {
-        showStatus('Please enter your M-Pesa phone number in Delivery Details.', true);
+      if (!customerData.email) {
+        showStatus('Please go back and enter your email address.', true);
         return;
       }
 
