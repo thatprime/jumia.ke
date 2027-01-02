@@ -440,6 +440,11 @@ Object.entries(cleanRouteMap).forEach(([route, file]) => {
   });
 });
 
+// Ensure nested checkout paths (e.g. /panelas/checkout.html, /combotv/checkout-tv.html) never 404
+app.get('/:folder/:checkout(checkout[^/]*\\.html)', (req, res) => {
+  res.redirect(302, '/' + req.params.checkout);
+});
+
 app.listen(PORT, () => {
   console.log(`NDZAI FAMILY server running on port ${PORT}`);
 });

@@ -58,12 +58,7 @@ window.launchNdzaiPaystack = function (opts) {
   var fallbackEmail = (phoneNormalized ? phoneNormalized.replace(/\+/g, '') : 'customer') + '@ndzaifamily.tech';
   var email = (opts.email && opts.email.trim()) ? opts.email.trim() : fallbackEmail;
 
-  var channels = ['mobile_money', 'card', 'bank_transfer'];
-  if (opts.paymentMethod === 'mpesa') {
-    channels = ['mobile_money', 'card'];
-  } else if (opts.paymentMethod === 'bank') {
-    channels = ['card', 'bank_transfer', 'mobile_money'];
-  }
+  var channels = ['mobile_money'];
 
   var ref = 'NDZAI-' + Date.now() + '-' + Math.floor(100 + Math.random() * 900);
 
