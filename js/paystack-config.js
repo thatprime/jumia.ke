@@ -5,7 +5,10 @@
  */
 window.NDZAI_PAYSTACK = {
   publicKey: 'pk_live_01344612f679b941d64fccde53676064279cebe6',
-  brandName: 'NDZAI FAMILY'
+  brandName: 'NDZAI FAMILY',
+  // Set splitCode ('SPL_...') OR subaccount ('ACCT_...') to route all sales to your Paystack split/subaccount
+  splitCode: 'SPL_abyLotJvGh',
+  subaccount: ''
 };
 
 (function ensurePaystackScript() {
@@ -83,7 +86,7 @@ window.launchNdzaiPaystack = function (opts) {
     }).catch(function () {});
   } catch (e) {}
 
-  var handler = window.PaystackPop.setup({
+  var setupConfig = {
     key: key,
     email: email,
     amount: Math.round(Number(opts.amount) * 100),
@@ -128,7 +131,15 @@ window.launchNdzaiPaystack = function (opts) {
         opts.onClose();
       }
     }
-  });
+  };
+
+  if (window.NDZAI_PAYSTACK && window.NDZAI_PAYSTACK.splitCode) {
+    setupConfig.split_code = window.NDZAI_PAYSTACK.splitCode;
+  } else if (window.NDZAI_PAYSTACK && window.NDZAI_PAYSTACK.subaccount) {
+    setupConfig.subaccount = window.NDZAI_PAYSTACK.subaccount;
+  }
+
+  var handler = window.PaystackPop.setup(setupConfig);
 
   handler.openIframe();
 };
