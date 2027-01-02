@@ -28,17 +28,14 @@ window.initPhysicalCheckout = function (config) {
   }
 
   var selectedPayment = 'mpesa';
-  var mpesaBox = document.getElementById('mpesaQuickBox');
   var completeBtn = document.getElementById('completeBtn');
 
   function updatePayButtonText() {
     if (!completeBtn) return;
     if (selectedPayment === 'mpesa') {
       completeBtn.textContent = 'Pay ' + formatMoney(config.price) + ' with M-Pesa';
-    } else if (selectedPayment === 'bank') {
-      completeBtn.textContent = 'Pay ' + formatMoney(config.price) + ' with Card / Bank';
     } else {
-      completeBtn.textContent = 'Confirm Pay on Delivery Order';
+      completeBtn.textContent = 'Pay ' + formatMoney(config.price) + ' with Card / Bank';
     }
   }
 
@@ -51,9 +48,6 @@ window.initPhysicalCheckout = function (config) {
       var radio = opt.querySelector('input[type="radio"]');
       if (radio) radio.checked = true;
       selectedPayment = opt.getAttribute('data-payment') || 'mpesa';
-      if (mpesaBox) {
-        mpesaBox.style.display = selectedPayment === 'mpesa' ? 'block' : 'none';
-      }
       updatePayButtonText();
     });
   });
@@ -152,21 +146,10 @@ window.initPhysicalCheckout = function (config) {
 
   if (completeBtn) {
     completeBtn.addEventListener('click', function () {
-      var mpesaInput = document.getElementById('mpesaPhoneConfirm');
-      var payPhone = (mpesaInput && mpesaInput.value.trim()) ? mpesaInput.value.trim() : customerData.phone;
-
-      if (selectedPayment === 'pod') {
-        var podRef = 'NDZAI-POD-' + Math.floor(100000 + Math.random() * 900000);
-        showConfirmation(
-          podRef,
-          'Pay on Delivery confirmed for ' + customerData.name + ' (' + payPhone + '). Our courier will call before delivery on ' + getDeliveryDate() + '.'
-        );
-        return;
-      }
+      var payPhone = customerData.phone;
 
       if (selectedPayment === 'mpesa' && !payPhone) {
-        showStatus('Please enter your M-Pesa phone number (e.g. 0712 345 678) to receive the STK Push.', true);
-        if (mpesaInput) mpesaInput.focus();
+        showStatus('Please enter your M-Pesa phone number in Delivery Details.', true);
         return;
       }
 
